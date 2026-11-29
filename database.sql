@@ -335,8 +335,8 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('banner_enabled',   '1'),
 ('banner_title',     'Recherche de stage'),
 ('banner_text',      'en développement informatique / réseaux'),
-('internship_start', '2026-05-18'),
-('internship_end',   '2026-06-26'),
+('internship_start', '2027-05-17'),
+('internship_end',   '2027-06-25'),
 ('location',         'Avignon (84)'),
 ('mobility',         'Avignon et alentours, en train'),
 -- Liens et adresse de contact : à renseigner depuis l'administration.
@@ -413,6 +413,7 @@ INSERT INTO tags (id, name, slug) VALUES
 -- -----------------------------------------------------------------------------
 --  Projets de jeux (section game)
 --    1 TARDIS · 2 Portail du TVA · 3 Cardverse · 4 OS Fondationnaire (brouillon)
+--    12 Site Protégé-01 (projet d'équipe, plus bas après les labs)
 -- -----------------------------------------------------------------------------
 
 -- 1. TARDIS (publié, mis en avant)
@@ -514,15 +515,17 @@ INSERT INTO projects (id, section, title, slug, summary, context, work_done, lea
                       youtube_id, external_url, external_label, status, project_date,
                       is_published, is_featured, position) VALUES
 (3, 'game', 'Cardverse', 'cardverse',
-'Jeu de cartes à collectionner sur Roblox : factions, progression par l''expérience (XP), saisons et classements des joueurs, avec sauvegarde des données et une logique de jeu contrôlée par le serveur.',
-'Cardverse est un jeu de cartes à collectionner que j''ai développé sur Roblox Studio. Le joueur rassemble des cartes, les organise selon leur **faction**, gagne de l''**expérience (XP)** pour progresser et se mesure aux autres dans des **classements** renouvelés à chaque **saison**.
+'Jeu mobile de cartes à collectionner sur Roblox : des anomalies issues de différentes factions et éléments, une progression par XP, missions, saisons et classements, une boutique, et une logique de jeu contrôlée par le serveur.',
+'Cardverse est un jeu de cartes à collectionner que j''ai développé sur Roblox Studio, pensé d''abord pour le jeu sur **téléphone**. Chaque carte représente une **anomalie**, rattachée à une **faction** et à un **élément**. Le joueur rassemble ses cartes, accomplit des **missions**, gagne de l''**expérience (XP)** pour progresser, dépense ses gains dans une **boutique** et se mesure aux autres dans des **classements** renouvelés à chaque **saison**.
 
 C''est mon projet le plus orienté « systèmes » : il y a moins d''effets visuels que dans le TARDIS ou le Portail du TVA, mais beaucoup plus de données à gérer et à protéger. Un jeu de collection n''a d''intérêt que si la progression est fiable : un joueur ne doit ni perdre ses cartes, ni pouvoir s''en attribuer en trichant.
 
 Les objectifs que je me suis fixés :
 
 - une collection de cartes sauvegardée et retrouvée à chaque connexion ;
-- des factions qui donnent une identité aux cartes et orientent la stratégie ;
+- des factions et des éléments qui donnent une identité aux cartes et orientent la stratégie ;
+- des missions qui guident la progression ;
+- une boutique pour obtenir de nouvelles cartes ;
 - une progression par niveaux (XP) claire et motivante ;
 - des saisons, pour relancer régulièrement l''intérêt du jeu ;
 - des classements entre joueurs, mis à jour automatiquement ;
@@ -767,6 +770,59 @@ NULL, NULL, NULL, 'done', NULL, 1, 0, 6),
 NULL, NULL, NULL, 'done', '2025-10-01', 1, 0, 7);
 
 -- -----------------------------------------------------------------------------
+--  12. Site Protégé-01 : jeu de roleplay en équipe (Studio Opex), en cours.
+--  Rédigé d'après les notes d'Alexandre (voir docs/CONTENU-A-VERIFIER.md).
+-- -----------------------------------------------------------------------------
+INSERT INTO projects (id, section, title, slug, summary, context, work_done, learnings,
+                      role, duration, outcome, repo_url,
+                      youtube_id, external_url, external_label, status, project_date,
+                      is_published, is_featured, position) VALUES
+(12, 'game', 'Site Protégé-01', 'site-protege-01',
+'Développement en équipe d''un jeu de roleplay inspiré de l''univers SCP sur Roblox : zones de confinement, équipes et apparition des joueurs, interface de modération et système de portes à cartes d''accès.',
+'Site Protégé-01 est un jeu de **roleplay** sur Roblox inspiré de l''univers **SCP**, une fondation fictive qui confine des objets et des créatures anormales. Je le développe depuis février 2026 au sein de l''équipe **Studio Opex**, avec d''autres développeurs et constructeurs.
+
+Le travail est découpé en tâches suivies dans un tableau partagé : chacun prend en charge une partie (construire une zone, scripter un système) puis la fait valider par l''équipe avant de l''intégrer au jeu.
+
+Objectifs du jeu :
+
+- des zones de confinement de niveaux différents (léger, moyen, élevé) que les joueurs parcourent selon leur rôle ;
+- des équipes reconnaissables, avec leur couleur et leur point d''apparition ;
+- des portes qui ne s''ouvrent qu''avec la bonne carte d''accès ;
+- des outils de modération pour l''équipe d''encadrement (staff).',
+'### Constructions
+- Zones de confinement **léger**, **moyen** et **élevé**.
+- Porte principale (« gate-alpha »), **bunker alpha**, **zone administrative** et zone d''apparition (spawn).
+
+### Équipes et apparition (terminé)
+- Création des équipes (`Teams`) avec leur couleur.
+- Choix du point d''apparition selon l''équipe du joueur.
+
+### Interface de modération (en cours)
+- Interface graphique pour le staff, construite autour du système d''administration **Adonis**.
+
+### Portes et cartes d''accès (en cours)
+- Une porte s''ouvre selon la carte d''accès du joueur. La décision est prise par le **serveur**, jamais par le client.
+
+### Sur d''autres serveurs de roleplay
+- Environ **200 couleurs** associées aux TeamTags (étiquettes d''équipe).
+- Une **matrice de permissions** pour **55 rôles** : quel rôle peut ouvrir quelle porte.
+- Participation au pôle développement de la direction d''un serveur.
+- Une salle serveur dont les boutons changent de couleur, et une salle de contrôle dont les voyants suivent le niveau d''alerte (script écrit en partie avec un ami).',
+'- **Travailler en équipe** : se répartir les tâches, suivre leur avancement et faire relire son travail avant de l''intégrer.
+- **Gérer des droits d''accès** : une matrice « rôle et porte » fonctionne comme une liste de contrôle d''accès (ACL) sur un réseau.
+- **Organiser les données** : 200 couleurs ou 55 rôles ne se gèrent pas au cas par cas ; il faut des tables claires que les scripts lisent.
+- **Construire pour les joueurs** : une zone doit d''abord être lisible et facile à parcourir.
+
+Ces notions (droits par rôle, contrôle côté serveur, travail à plusieurs sur un projet partagé) me servent directement en BTS CIEL, côté réseaux comme côté développement.',
+'Développeur (builds et scripts) · Studio Opex', 'Depuis février 2026',
+'Équipes et spawn terminés ; interface staff et portes en cours', NULL,
+NULL, NULL, NULL, 'in_progress', '2026-02-01', 1, 0, 4);
+
+-- Étude de cas de Cardverse (colonnes ajoutées après sa première rédaction).
+UPDATE projects SET role = 'Projet personnel', outcome = 'Jeu terminé : collection, missions, saisons et boutique'
+WHERE slug = 'cardverse';
+
+-- -----------------------------------------------------------------------------
 --  Liaisons projets <-> catégories
 --  La jointure sur la section garantit qu'un projet de jeux n'est rangé que
 --  dans des catégories de jeux (et inversement).
@@ -785,7 +841,8 @@ WHERE (p.slug = 'tardis'                AND c.slug IN ('roblox', 'sci-fi-tempore
    OR (p.slug = 'forger-paquets-scapy' AND c.slug IN ('tp-ctf', 'reseau', 'cybersecurite'))
    OR (p.slug = 'git-github-premiers-pas' AND c.slug IN ('tp-ctf', 'systemes'))
    OR (p.slug = 'esp32-wokwi-temperature-led' AND c.slug IN ('tp-ctf', 'systemes'))
-   OR (p.slug = 'compilation-cpp-linux' AND c.slug IN ('tp-ctf', 'systemes'));
+   OR (p.slug = 'compilation-cpp-linux' AND c.slug IN ('tp-ctf', 'systemes'))
+   OR (p.slug = 'site-protege-01'       AND c.slug IN ('roblox', 'systemes-de-jeu'));
 
 -- -----------------------------------------------------------------------------
 --  Liaisons projets <-> tags
@@ -804,7 +861,8 @@ WHERE (p.slug = 'tardis'                AND t.slug IN ('lua', 'luau', 'roblox-st
    OR (p.slug = 'forger-paquets-scapy' AND t.slug IN ('reseau', 'python', 'scapy', 'windows'))
    OR (p.slug = 'git-github-premiers-pas' AND t.slug IN ('git', 'github', 'linux'))
    OR (p.slug = 'esp32-wokwi-temperature-led' AND t.slug IN ('esp32', 'wokwi', 'c-cpp'))
-   OR (p.slug = 'compilation-cpp-linux' AND t.slug IN ('c-cpp', 'linux'));
+   OR (p.slug = 'compilation-cpp-linux' AND t.slug IN ('c-cpp', 'linux'))
+   OR (p.slug = 'site-protege-01'       AND t.slug IN ('lua', 'luau', 'roblox-studio', 'interface-ui'));
 
 -- -----------------------------------------------------------------------------
 --  Images des projets (captures d'Alexandre, ré-encodées en WebP par
@@ -835,7 +893,9 @@ INSERT INTO project_images (project_id, filename, thumb_filename, alt_text, widt
 (10, '40027b9a1da3522620a256f3cc72a0b5.webp', '40027b9a1da3522620a256f3cc72a0b5-thumb.webp',
  'Schéma du lab : ESP32 relié à un capteur de température NTC, à une LED rouge d''alerte et à une LED RGB qui change de couleur selon la température.', 1600, 900, 0),
 (11, 'b301da4a432f9e91057655095e68fd47.webp', 'b301da4a432f9e91057655095e68fd47-thumb.webp',
- 'Schéma du lab : fichier source C++, fichier objet puis exécutable produits par g++, avec l''édition de liens vers libstdc++ et libc.', 1600, 900, 0);
+ 'Schéma du lab : fichier source C++, fichier objet puis exécutable produits par g++, avec l''édition de liens vers libstdc++ et libc.', 1600, 900, 0),
+(12, '5833c62fbd2a6a124b2c49bfb0f6be99.webp', '5833c62fbd2a6a124b2c49bfb0f6be99-thumb.webp',
+ 'Schéma de Site Protégé-01 : le joueur rejoint une équipe, reçoit une carte d''accès selon son rôle, le serveur ouvre ou refuse la porte ; zones construites et interface staff.', 1600, 900, 0);
 
 -- -----------------------------------------------------------------------------
 --  Parcours (timeline). Affichage par date de début décroissante, puis position.
@@ -844,50 +904,110 @@ INSERT INTO timeline_entries (id, type, title, organization, location, start_dat
                               date_precision, description, is_published, position) VALUES
 (1, 'education', 'BTS CIEL option IR', 'Campus St Jean-Baptiste de La Salle', 'Avignon',
  '2025-09-01', NULL, 'year',
-'BTS Cybersécurité, Informatique et réseaux, Électronique, option Informatique et Réseaux, en 1re année.
+'BTS Cybersécurité, Informatique et réseaux, Électronique, option **Informatique et Réseaux**, en 1re année.
 
-Au programme : réseaux (adressage, commutation, routage), cybersécurité, administration de systèmes Windows et Linux, électronique et développement.',
+### Au programme
+- réseaux : adressage IPv4 et IPv6, commutation, routage, analyse de trames ;
+- cybersécurité : sécurisation des postes et des services, analyse de captures ;
+- administration de systèmes Linux et Windows en ligne de commande ;
+- programmation (C++, Python), gestion de versions avec Git et GitHub ;
+- électronique et objets connectés (microcontrôleurs ESP32, simulation Wokwi).
+
+Mes travaux pratiques sont détaillés dans les [labs](/projets/techniques?categorie=tp-ctf).',
  1, 0),
-(2, 'internship', 'Stage en maintenance informatique',
- 'Ensemble scolaire St Jean-Baptiste de La Salle · service technique et sécurité', 'Avignon',
+(8, 'internship', 'Stage de BTS : service informatique', 'Ensemble scolaire St Jean-Baptiste de La Salle', 'Avignon',
+ '2026-05-18', '2026-06-26', 'month',
+'Stage de 6 semaines de 1re année de BTS CIEL, au service informatique de l''établissement, encadré par le responsable informatique.
+
+### Missions prévues par la convention
+- dépannage et installation de matériels informatiques et réseaux ;
+- **projet de portail captif** : une page d''authentification avant l''accès au réseau Wi-Fi.',
+ 1, 0),
+(7, 'internship', 'Stage : renouvellement et déploiement de postes', 'Cité scolaire Frédéric Mistral · intendance', 'Avignon',
+ '2025-02-24', '2025-03-14', 'month',
+'Stage de terminale Bac Pro (3 semaines, 35 h par semaine) au service d''intendance et d''administration de la cité scolaire, en lien avec l''équipe informatique.
+
+### Renouvellement des postes
+- préparation des nouveaux mini-PC à SSD fournis par la Région et le Département ;
+- clé d''installation créée avec **Rufus**, réglage du BIOS ;
+- installation propre de **Windows 10** avec gestion des partitions, installation des pilotes, point de restauration.
+
+### Logiciels et déploiement
+- installation de Microsoft Office, LibreOffice, Chrome, **Filius** et **VS Code** ;
+- déploiement des postes dans les salles et ajout des imprimantes.
+
+### Suivi du stage
+- création d''une application **AppSheet** pour rédiger le rapport de chaque journée.',
+ 1, 0),
+(5, 'internship', 'Stages au service informatique', 'Ensemble scolaire St Jean-Baptiste de La Salle', 'Avignon',
+ '2024-01-29', '2024-11-20', 'month',
+'Deux stages de Bac Pro au service informatique de l''établissement, encadrés par le responsable informatique et réseaux : du 29 janvier au 23 février 2024 (1re), puis en novembre 2024 (terminale).
+
+### Matériel et postes
+- remplacement d''imprimantes dans deux salles de cours ;
+- remplacement d''un PC du CDI, avec un adaptateur VGA vers DVI ;
+- mises à jour des postes de trois salles informatiques ;
+- installation de logiciels adaptés pour des élèves accompagnés (PAP).
+
+### Réseau
+- réorganisation des câbles réseau et de la borne Wi-Fi ;
+- relevé des adresses IP et MAC, étiquetage des postes ;
+- création d''une machine virtuelle pour la gestion de la sonnerie ;
+- en observation : machine virtuelle pour les terminales STI2D avec un serveur **DHCP** (étendue 192.168.5.20 à 192.168.5.99).',
+ 1, 0),
+(6, 'internship', 'Stage avec l''équipe informatique', 'Cité scolaire Frédéric Mistral', 'Avignon',
+ '2024-05-13', '2024-05-31', 'month',
+'Stage de 1re Bac Pro (3 semaines) avec l''équipe informatique de la cité scolaire (collège et lycée), aux côtés d''un technicien informatique et téléphonie.
+
+### Postes et logiciels
+- installation de **Filius**, un simulateur de réseau, dans trois salles de technologie du collège et dans des salles du lycée ;
+- installation de **VS Code** sur le serveur principal et création des raccourcis sur les postes ;
+- diagnostic des postes de physique-chimie injoignables sur le réseau ;
+- préparation de deux postes pour une épreuve d''examen ;
+- inventaire des postes des salles.
+
+### Événement et découverte
+- salon des métiers du 15 mai : tableau des intervenants, badges, stands, réglage d''une table de mixage pour la radio et le podcast ;
+- visite de la salle serveurs avec un administrateur informatique de la Région.',
+ 1, 0),
+(2, 'internship', 'Stage en maintenance informatique', 'Ensemble scolaire St Jean-Baptiste de La Salle · service technique et sécurité', 'Avignon',
  '2023-06-05', '2023-06-23', 'month',
-'Stage de 2de Bac Pro au service technique et sécurité de l''établissement, qui gère le parc informatique de ses trois sites à Avignon.
+'Stage de 2de Bac Pro. La première semaine, j''étais chez S.M.I.R., une micro-entreprise de maintenance et de vente informatique à Paris (démontage d''ordinateurs portables, fiche de présentation pour les clients). J''ai poursuivi au service technique et sécurité de La Salle, qui gère le parc informatique de ses trois sites à Avignon.
 
 - **Réseau** : remplacement de câbles existants et fabrication de 5 câbles réseau complets, de la prise murale jusqu''aux 4 ordinateurs du foyer et à l''imprimante ; connexion des appareils aux bornes Wi-Fi de l''établissement.
 - **Réinstallation de postes** : enregistrement des ordinateurs dans le logiciel de déploiement **FOG**, réinstallation à partir d''une image de sauvegarde, puis réintégration des postes au domaine.
 - **Matériel** : remplacement de souris défectueuses, changement des cartouches d''encre d''une imprimante, pose de coques de protection sur des iPad et connexion de ces tablettes au Wi-Fi.
 - **Dépannage** des ordinateurs du foyer et **mise à jour des logiciels**.',
- 1, 2),
+ 1, 0),
+(4, 'internship', 'Stage au service informatique d''un laboratoire', 'CNRS · Laboratoire de Neurosciences Cognitives (LNC, UMR 7291)', 'Marseille',
+ '2023-02-27', '2023-03-17', 'month',
+'Stage de 2de Bac Pro au service informatique **DI2S2C** (Développement informatique et infrastructure système pour les sciences du cerveau) du laboratoire, unité mixte du CNRS et d''Aix-Marseille Université, sur le campus Saint-Charles.
+
+### En autonomie
+- traitement de demandes d''intervention avec l''outil de tickets de l''université ;
+- recâblage d''un écran ;
+- installation et calibrage d''une imprimante partagée entre deux postes ;
+- vérification et mise à jour des logiciels.
+
+### En observation
+- devis d''un ordinateur portable avec un budget de 1 500 € : analyse du besoin, choix des composants, chiffrage ;
+- projet de recherche en électroencéphalographie (EEG) : un programme **MATLAB** déclenche l''acquisition des signaux.
+
+J''y ai découvert l''informatique au service de la recherche.',
+ 1, 0),
 (3, 'education', 'Bac Pro SN option RISC', 'Campus St Jean-Baptiste de La Salle', 'Avignon',
  '2022-09-01', '2025-07-04', 'year',
-'Baccalauréat professionnel Systèmes Numériques, option Réseaux Informatiques et Systèmes Communicants (RISC). Diplôme obtenu.
+'Baccalauréat professionnel Systèmes Numériques, option Réseaux Informatiques et Systèmes Communicants (RISC). **Diplôme obtenu.**
 
-Formation centrée sur l''installation, la mise en service et la maintenance des équipements informatiques et réseaux.',
- 1, 4),
-(4, 'internship', 'Stage en maintenance informatique',
- 'CNRS · Laboratoire de Neurosciences Cognitives (LNC)', 'Marseille',
- '2023-02-27', '2023-03-17', 'month',
-'Stage de 2de Bac Pro dans un laboratoire de recherche du CNRS.
-
-- **Maintenance informatique** : câblage des postes de travail et de leurs périphériques.
-- **Imprimantes** : installation et calibrage des imprimantes avec les ordinateurs.
-- **Logiciels** : mise à jour des logiciels des postes.
-- **Devis** : préparation d''un devis pour l''assemblage d''un ordinateur (choix et chiffrage des composants).
-
-J''y ai découvert l''informatique au service de la recherche : au laboratoire, un programme développé sous MATLAB, couplé à un logiciel d''acquisition, permet de lire l''électroencéphalogramme (EEG) d''une personne.',
- 1, 3),
-(5, 'internship', '4 autres stages en maintenance informatique',
- 'La Salle Avignon · Cité scolaire Frédéric Mistral', 'Avignon',
- '2024-01-29', '2025-06-30', 'year',
-'Stages réalisés en 1re et en terminale Bac Pro, dans des établissements scolaires d''Avignon. Missions types :
-
-- diagnostic et dépannage de postes de travail (matériel et logiciel) ;
-- remplacement de composants : disque, mémoire, alimentation ;
-- installation et configuration de Windows et des logiciels ;
-- préparation et mise en service de postes pour les utilisateurs ;
-- vérification du câblage et du raccordement au réseau ;
-- assistance aux utilisateurs et suivi des interventions.',
- 1, 1);
+Formation centrée sur l''installation, la mise en service et la maintenance des équipements informatiques et réseaux, avec **6 périodes de formation en milieu professionnel** : 1 au CNRS à Marseille, 3 à La Salle Avignon et 2 à la Cité scolaire Frédéric Mistral.',
+ 1, 0),
+(9, 'other', 'Stage d''observation de 3e', 'ARTELIA Industrie', 'Martigues',
+ '2020-12-14', '2020-12-18', 'month',
+'Découverte d''un bureau d''études en ingénierie :
+- conception sur ordinateur : modélisation d''un appartement, schéma d''installation électrique ;
+- maquettes 3D avec **AutoCAD** ;
+- rédaction d''une fiche technique de sécurité.',
+ 1, 0);
 
 -- -----------------------------------------------------------------------------
 --  Compétences : thèmes > sous-catégories > compétences.

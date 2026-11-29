@@ -82,6 +82,8 @@ la confronter à ton code réel et supprimer ce qui ne correspond pas.
 - **[supposé]** Partie « Ce que j'ai appris » (synchronisation, cas limites, performances sur téléphone).
 
 ### Cardverse (publié, mis en avant, terminé)
+- **[fourni]** D'après le CV de novembre 2026 : « jeu mobile de cartes à collectionner : anomalies issues de différentes factions et éléments, progression (XP, missions, saisons, classement), boutique ». Résumé, contexte et objectifs complétés avec ces éléments le 29/11/2026.
+- **[supposé]** Étude de cas : rôle « Projet personnel », résultat « Jeu terminé : collection, missions, saisons et boutique ». Durée non renseignée.
 - **[supposé]** Cartes et factions décrites dans des `ModuleScript` sous forme de tables (nom, faction, rareté, caractéristiques). La notion de **rareté** n'a pas été donnée par Alexandre.
 - **[supposé]** Calcul de l'XP uniquement par le serveur.
 - **[supposé]** Sauvegarde avec `DataStoreService` (à l'arrivée, au départ, à intervalles réguliers), appels protégés par `pcall` avec nouvelles tentatives.
@@ -90,6 +92,14 @@ la confronter à ton code réel et supprimer ce qui ne correspond pas.
 - **[supposé]** Interface `ScreenGui` + `TweenService`, mise en page `UIGridLayout`, `UIListLayout`, `UIAspectRatioConstraint`, adaptée au téléphone.
 - **[supposé]** Mode de jeu : le texte ne dit pas comment se déroule une partie (combat de cartes, ouverture de paquets, échanges…). À préciser, ainsi que le nom des factions.
 - **[supposé]** Partie « Ce que j'ai appris », dont « Cardverse est aussi le projet sur lequel j'ai le plus appris à corriger et améliorer un code existant ».
+
+### Site Protégé-01 (publié, en cours, ajouté le 29/11/2026)
+Rédigé d'après les notes d'Alexandre (tableaux de tâches et messages de l'équipe, Google Drive et Gmail).
+- **[fourni]** Jeu de roleplay inspiré de l'univers SCP, développé en équipe depuis février 2026. Constructions : confinement léger, moyen et élevé, gate-alpha, bunker alpha, zone administrative, spawn. Équipes et spawn terminés ; interface staff (Adonis) et système de portes à cartes d'accès en cours.
+- **[fourni]** Sur d'autres serveurs de roleplay : environ 200 couleurs associées aux TeamTags, matrice de permissions des portes pour 55 rôles, pôle développement de la direction d'un serveur, salle serveur et voyants d'alerte (script écrit en partie avec un ami).
+- **[à confirmer]** Nom de l'équipe « Studio Opex » et intitulé du rôle « Développeur (builds et scripts) ».
+- **[volontairement absent]** Pseudo Roblox, noms des autres membres et liens vers les serveurs : à ajouter seulement si Alexandre le souhaite.
+- **[rédigé]** Schéma (joueur, équipe, carte d'accès, porte ; carte du site ; interface staff) dessiné pour le site : ce n'est pas une capture du jeu.
 
 ### OS Fondationnaire (BROUILLON, mis en avant)
 - **[à compléter]** Résumé : « Description à compléter depuis l'administration. »
@@ -116,7 +126,7 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 - **[retiré volontairement]** Noms de camarades et d'enseignants, comptes de session, noms d'hôtes, organisation GitHub de la classe, et les identifiants trouvés dans `challenge.pcap` (de type « flag », à ne pas publier).
 - **[non publié]** Étapes 7 (DHCP) et 8 (IPv6) du TP Réseau, notebook sur les masques (exercices IP non faits), TD objets connectés : pas assez de réponses.
 - **[rédigé]** Schémas des 6 labs dessinés pour le site d'après les réponses (adresses IP privées de la salle conservées, adresse MAC de la passerelle retirée).
-- **[rédigé]** Champs d'étude de cas des labs : rôle « TP de BTS CIEL », résultat en une phrase. Les jeux n'en ont pas encore : à remplir (rôle, durée, nombre de joueurs ou de visites).
+- **[rédigé]** Champs d'étude de cas des labs : rôle « TP de BTS CIEL », résultat en une phrase. Côté jeux, seuls Cardverse et Site Protégé-01 en ont : à compléter pour TARDIS et le Portail du TVA (rôle, durée, nombre de joueurs ou de visites).
 
 ### Images des projets
 - **[fourni]** TARDIS : 3 captures (intérieur en couverture, extérieur, portes ouvertes). Portail du TVA : 1 capture. Textes alternatifs rédigés d'après les images : à relire.
@@ -130,25 +140,23 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 ### Version 3 : bloc « En 30 secondes » de l'accueil
 - **[fourni]** Mobilité « Avignon et alentours, en train » (réglage `mobility`, Administration > À propos), d'après la maquette validée le 29/11/2026.
 - **[à fournir]** Photo : déposer `public_html/uploads/profile/photo.webp` (carrée, au moins 240 px). Sans photo, les initiales s'affichent.
-- **[à fournir]** Nouvelles dates de recherche de stage : celles du 18 mai au 26 juin 2026 sont passées. Le bandeau, le bloc « En 30 secondes » et les appels à l'action les masquent automatiquement depuis le 27 juin 2026.
+- **[fourni]** Recherche de stage du **17 mai au 25 juin 2027** (CV de novembre 2026, réglages `internship_start` et `internship_end`). Le bandeau, le bloc « En 30 secondes » et les appels à l'action s'affichent jusqu'au 25 juin 2027 puis se masquent tout seuls.
 
 ## 5. Parcours (Administration > Parcours)
 
-### BTS CIEL option IR
-- **[supposé]** Date de début : 1er septembre 2025 (affichée « 2025 »).
-- **[supposé]** Matières citées : réseaux (adressage, commutation, routage), cybersécurité, administration Windows et Linux, électronique, développement.
+Réécrit le 29/11/2026 : **9 étapes** détaillées. Sources : dossier de synthèse des 6 PFMP (2025), rapports et journaux de bord de stage, conventions de stage, CV de 2023, 2024 et novembre 2026 (Google Drive et Gmail d'Alexandre). Aucun nom de tuteur, de professeur ni de camarade n'est publié.
 
-### Stages (3 entrées, novembre 2026)
-Sources : CV de décembre 2023 et de février 2024, rapport de stage La Salle de juin 2023 (Google Drive d'Alexandre). Les CV de 2026 n'étaient lisibles que comme pièces jointes Gmail.
-- **[fourni]** CNRS · Laboratoire de Neurosciences Cognitives (LNC), Marseille, du 27/02/2023 au 17/03/2023 : câblage, calibrage imprimante-ordinateur, mise à jour de logiciels, devis pour l'assemblage d'un ordinateur.
-- **[supposé]** CNRS : phrase sur le programme MATLAB couplé à un logiciel qui lit l'électroencéphalogramme (idée suggérée pour la lettre de motivation de mars 2026) : à confirmer.
-- **[fourni]** La Salle Avignon, service technique et sécurité, juin 2023 (dates du CV : 05/06 au 23/06/2023) : câbles réseau et bornes Wi-Fi, FOG, réinstallation et domaine, souris, encre, coques d'iPad, dépannage du foyer, mises à jour.
-- **[supposé]** « 2de Bac Pro » pour ces deux stages (le CV de 2023 indique « 2023-2024 : 1ère pro SN »).
-- **[à compléter]** « 4 autres stages » (La Salle Avignon et Cité scolaire Frédéric Mistral, 2024 → 2025) : missions **types** seulement. Le CV de février 2024 cite un stage du 29/01/2024 au 23/02/2024 sans lieu. Envoyer le CV 2026 (PDF dans le Drive ou dans la conversation) pour créer une entrée détaillée par stage.
-
-### Bac Pro SN option RISC
-- **[supposé]** Période : 1er septembre 2022 au 4 juillet 2025 (affichée « 2022 → 2025 »).
-- **[supposé]** Description : « Formation centrée sur l'installation, la mise en service et la maintenance des équipements informatiques et réseaux. »
+| Étape | Dates affichées | À vérifier |
+|---|---|---|
+| BTS CIEL option IR, La Salle | depuis septembre 2025 | **[rédigé]** Programme résumé d'après les TP ; lien vers les labs |
+| Stage de BTS, service informatique de La Salle | 18/05 → 26/06/2026 | **[à confirmer]** Dates et missions tirées de la **convention** (dépannage, projet de portail captif) : vérifier que le stage a bien eu lieu ainsi, et ajouter ce qui a été réellement fait. Le chiffre « 6 stages » de l'accueil compte les PFMP du Bac Pro : le passer à 7 dans `app/Views/themes/v3/site/home.php` une fois ce stage confirmé |
+| Cité scolaire Frédéric Mistral, intendance | 24/02 → 14/03/2025 | **[déduit]** Rufus, Windows 10, Filius, VS Code, AppSheet : attribués à ce stage d'après le dossier de synthèse, à confirmer |
+| La Salle, service informatique (2 périodes) | 29/01/2024 → 20/11/2024 | **[à confirmer]** Les dates de la période de novembre 2024 ne sont pas les mêmes selon les documents ; la fin retenue est le 20/11/2024 |
+| Cité scolaire Frédéric Mistral, équipe informatique | 13/05 → 31/05/2024 | **[déduit]** Filius, VS Code, salon des métiers du 15 mai : attribués d'après le dossier de synthèse |
+| La Salle, service technique et sécurité (avec S.M.I.R. la 1re semaine) | 05/06 → 23/06/2023 | **[fourni]** Rapport de stage de juin 2023 |
+| CNRS, LNC (UMR 7291), service DI2S2C | 27/02 → 17/03/2023 | **[fourni]** Tickets, écran, imprimante ; **[à confirmer]** devis de 1 500 € et programme MATLAB pour l'EEG (vus en observation) |
+| Bac Pro SN option RISC | 2022 → 2025, diplôme obtenu | **[fourni]** 6 PFMP : 1 au CNRS, 3 à La Salle, 2 à Mistral |
+| Stage d'observation de 3e, ARTELIA Industrie, Martigues | 14/12 → 18/12/2020 | **[fourni]** AutoCAD, schéma électrique, fiche de sécurité |
 
 ---
 
