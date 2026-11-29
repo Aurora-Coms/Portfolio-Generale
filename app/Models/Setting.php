@@ -17,6 +17,7 @@ final class Setting
     public const DEFAULTS = [
         'site_name'          => 'Alexandre Derbez',
         'site_class'         => 'BTS CIEL · IR',
+        'accent'             => 'indigo',
         'hero_kicker'        => '-- Bonjour, je suis',
         'hero_title'         => 'Étudiant BTS CIEL option IR · Cybersécurité & Réseaux',
         'hero_tagline'       => '',

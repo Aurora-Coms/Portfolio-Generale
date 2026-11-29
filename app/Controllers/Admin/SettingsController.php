@@ -24,7 +24,7 @@ final class SettingsController extends AdminController
 {
     /** Clés enregistrées par le formulaire principal (liste blanche). */
     private const KEYS = [
-        'site_name', 'site_class', 'hero_kicker', 'hero_title', 'hero_tagline',
+        'site_name', 'site_class', 'hero_kicker', 'hero_title', 'hero_tagline', 'accent',
         'banner_enabled', 'banner_title', 'banner_text', 'internship_start', 'internship_end',
         'linkedin_url', 'github_url', 'contact_email',
         'meta_description',
@@ -127,6 +127,7 @@ final class SettingsController extends AdminController
         $s['hero_kicker']  = $v->string('hero_kicker', 'Accroche', max: 60);
         $s['hero_title']   = $v->string('hero_title', 'Titre', required: true, max: 150);
         $s['hero_tagline'] = $v->string('hero_tagline', 'Présentation courte', max: 300);
+        $s['accent']       = $v->in('accent', 'Couleur d\'accent', array_keys(accents()), required: false) ?? 'indigo';
 
         // Bandeau de stage
         $enabled               = $v->bool('banner_enabled');

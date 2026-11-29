@@ -67,6 +67,25 @@ $sizeLabel = static function (int $bytes): string {
             'value' => old($old, 'hero_tagline'), 'error' => $err('hero_tagline')]) ?>
     </section>
 
+    <section class="form-section" aria-labelledby="reglages-couleur">
+        <h2 class="section-title" id="reglages-couleur">Couleur du site</h2>
+        <p class="text-soft">Couleur d'accent des versions 2 et 3 du site public (boutons, liens, fonds sombres). L'administration et la version 1 ne changent pas.</p>
+<?php $currentAccent = (string) (old($old, 'accent') !== '' ? old($old, 'accent') : 'indigo'); ?>
+        <fieldset class="swatches">
+            <legend class="sr-only">Couleur d'accent</legend>
+<?php foreach (accents() as $slug => [$name, $family]): ?>
+            <label class="swatch">
+                <input class="swatch__input" type="radio" name="accent" value="<?= e($slug) ?>"<?= $currentAccent === $slug ? ' checked' : '' ?>>
+                <span class="swatch__color swatch__color--<?= e($slug) ?>" aria-hidden="true"></span>
+                <span class="swatch__name"><?= e($name) ?><span class="swatch__family"><?= e($family) ?></span></span>
+            </label>
+<?php endforeach; ?>
+        </fieldset>
+<?php if ($err('accent') !== ''): ?>
+        <p class="field__error"><?= e($err('accent')) ?></p>
+<?php endif; ?>
+    </section>
+
     <section class="form-section" aria-labelledby="reglages-bandeau">
         <h2 class="section-title" id="reglages-bandeau">Bandeau de recherche de stage</h2>
         <?= partial('admin/switch', ['name' => 'banner_enabled', 'label' => 'Afficher le bandeau sur tout le site',

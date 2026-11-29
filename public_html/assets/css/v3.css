@@ -29,7 +29,7 @@
 .quick__avatar {
     display: grid;
     place-items: center;
-    background: linear-gradient(135deg, var(--primary) 0%, #7B5CFF 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 100%);
     color: #FFFFFF;
     font-size: 20px;
     font-weight: 700;
@@ -77,7 +77,7 @@
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: linear-gradient(135deg, var(--primary), #7B5CFF);
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
 }
 .netmap__core-text { display: grid; line-height: 1.3; }
 .netmap__core-name { font-weight: 700; }
@@ -171,27 +171,48 @@
 }
 
 .netmap__host {
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 4px 12px;
+    align-items: start;
+    gap: 12px;
     padding: 12px 14px;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface);
-    color: var(--ink);
-    text-decoration: none;
     transition: border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease);
 }
-.netmap__host:hover {
+.netmap__host:hover,
+.netmap__host:focus-within,
+.netmap__host.is-active {
     border-color: var(--primary);
-    color: var(--ink);
     box-shadow: var(--shadow);
     transform: translateX(3px);
 }
-.netmap__host-name { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.netmap__host-body { display: grid; gap: 3px; min-width: 0; }
+.netmap__host-title { line-height: 1.35; }
+.netmap__host-link {
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-decoration: none;
+}
+.netmap__host-link::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }   /* toute la carte est cliquable */
+.netmap__host-link:hover { color: var(--ink); }
+.netmap__host-link:focus-visible { outline: none; }
+.netmap__host:has(.netmap__host-link:focus-visible) { outline: 3px solid var(--primary); outline-offset: 2px; }
+.netmap__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--soft);
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
 .netmap__host-meta {
-    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     gap: 2px 12px;
@@ -209,6 +230,58 @@
     vertical-align: 1px;
 }
 
+/* Console : fiche de la machine survolée (remplie par site.js) */
+.netmap__console {
+    width: 100%;
+    margin-top: 28px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--navy);
+    color: var(--on-navy);
+    box-shadow: var(--shadow-lg);
+}
+.netmap__console[hidden] { display: none; }
+/* Grand écran avec souris : la console devient une fiche flottante à côté de la machine survolée */
+.netmap { position: relative; }
+.netmap__console.is-floating {
+    position: absolute;
+    z-index: 10;
+    width: min(460px, 34%);
+    margin: 0;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s var(--ease);
+}
+.netmap__console.is-floating.is-open { opacity: 1; transform: none; }
+.netmap__console.is-floating .netmap__console-body { min-height: 0; }
+.netmap__console-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .03);
+    color: var(--on-navy-soft);
+    font: 13px var(--font-mono);
+}
+.netmap__console-dots { display: inline-flex; gap: 6px; }
+.netmap__console-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.netmap__console-body {
+    min-height: 236px;
+    padding: 16px 20px 20px;
+    font: 14px/1.7 var(--font-mono);
+}
+.netmap__cmd { color: var(--on-navy-accent); }
+.netmap__cmd::before { content: "$ "; color: var(--on-navy-soft); }
+.netmap__out { display: grid; grid-template-columns: minmax(90px, max-content) minmax(0, 1fr); gap: 2px 18px; margin: 8px 0 0; }
+.netmap__out dt { color: var(--on-navy-soft); }
+.netmap__out dd { margin: 0; color: #FFFFFF; overflow-wrap: anywhere; }
+@media (max-width: 599.98px) {
+    .netmap__out { grid-template-columns: 1fr; gap: 0; }
+    .netmap__out dd { margin-bottom: 6px; }
+}
+
 /* Voyant d'état de chaque machine */
 .netmap__led {
     grid-row: span 2;
@@ -219,7 +292,7 @@
 }
 .led--done { background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, .15); }
 .led--progress { background: #EA8A0C; box-shadow: 0 0 0 4px rgba(234, 138, 12, .15); }
-.led--planned { background: var(--primary); box-shadow: 0 0 0 4px rgba(76, 53, 212, .15); }
+.led--planned { background: var(--primary); box-shadow: 0 0 0 4px rgba(var(--primary-rgb), .15); }
 
 /* Survol / focus d'un VLAN : son câblage s'allume */
 .netmap__vlan:hover .netmap__switch,
@@ -338,8 +411,9 @@
 /* -----------------------------------------------------------------------------
    5. Parcours : l'étape ouverte depuis la carte est mise en évidence
    -------------------------------------------------------------------------- */
-.tl__item:target .tl__card { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(76, 53, 212, .14), var(--shadow); }
+.tl__item:target .tl__card { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(var(--primary-rgb), .14), var(--shadow); }
 
 @media (prefers-reduced-motion: reduce) {
     .netmap__host:hover { transform: none; }
 }
+.netmap__host > .netmap__led { grid-row: auto; margin-top: 6px; }

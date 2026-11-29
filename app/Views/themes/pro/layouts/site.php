@@ -27,7 +27,7 @@ $bodyClass = isset($bodyClass) && is_string($bodyClass) ? trim($bodyClass) : '';
 $flashes   = partial('site/flashes');
 ?>
 <!doctype html>
-<html lang="fr">
+<html lang="fr"<?= accent() !== 'indigo' ? ' data-accent="' . e(accent()) . '"' : '' ?>>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">

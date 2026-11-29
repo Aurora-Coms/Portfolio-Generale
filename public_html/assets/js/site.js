@@ -484,8 +484,115 @@
         });
     }
 
+    /* -------------------------------------------------------------------------
+       Carte réseau des projets (thème « v3 ») : [data-netmap] contient des
+       machines [data-host] (fiche en JSON). La console [data-netmap-console]
+       affiche la fiche de la machine survolée ou sélectionnée au clavier.
+       Sans JavaScript, la console reste masquée : chaque machine est un lien.
+       ---------------------------------------------------------------------- */
+    function initNetmap() {
+        var map = document.querySelector('[data-netmap]');
+        if (!map) {
+            return;
+        }
+        var consoleEl = map.querySelector('[data-netmap-console]');
+        var output = map.querySelector('[data-netmap-output]');
+        if (!consoleEl || !output) {
+            return;
+        }
+        var current = null;
+
+        function parse(json) {
+            try {
+                return JSON.parse(json || '{}');
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function render(data) {
+            if (!data) {
+                return;
+            }
+            output.textContent = '';
+            var cmd = document.createElement('p');
+            cmd.className = 'netmap__cmd';
+            cmd.textContent = data.cmd || '';
+            output.appendChild(cmd);
+            var dl = document.createElement('dl');
+            dl.className = 'netmap__out';
+            if (data.title) {
+                (data.rows = data.rows || []).unshift(['nom', data.title]);
+            }
+            (data.rows || []).forEach(function (row) {
+                var dt = document.createElement('dt');
+                var dd = document.createElement('dd');
+                dt.textContent = String(row[0]);
+                dd.textContent = String(row[1]);
+                dl.appendChild(dt);
+                dl.appendChild(dd);
+            });
+            output.appendChild(dl);
+        }
+
+        // Souris et grand écran : fiche flottante à côté de la machine ;
+        // sinon, console fixe sous la carte.
+        var floating = window.matchMedia ? window.matchMedia('(min-width: 1100px) and (hover: hover)') : null;
+
+        function place(host) {
+            var mapBox = map.getBoundingClientRect();
+            var box = host.getBoundingClientRect();
+            var width = consoleEl.offsetWidth;
+            var top = box.top - mapBox.top;
+            var left = box.right - mapBox.left + 16;
+            if (left + width > mapBox.width) {          // pas la place à droite : à gauche
+                left = Math.max(0, box.left - mapBox.left - width - 16);
+            }
+            consoleEl.style.top = Math.max(0, top) + 'px';
+            consoleEl.style.left = left + 'px';
+        }
+
+        function show(host) {
+            if (host === current) {
+                return;
+            }
+            if (current) {
+                current.classList.remove('is-active');
+            }
+            current = host;
+            var isFloating = !!(floating && floating.matches);
+            consoleEl.classList.toggle('is-floating', isFloating);
+            if (host) {
+                if (host.classList.contains('netmap__host')) {
+                    host.classList.add('is-active');
+                }
+                render(parse(host.getAttribute('data-host')));
+                if (isFloating) {
+                    place(host);
+                    consoleEl.classList.add('is-open');
+                }
+            } else {
+                consoleEl.classList.remove('is-open');
+                if (!isFloating) {
+                    render(parse(map.getAttribute('data-default')));
+                }
+            }
+        }
+
+        each('[data-host]', function (host) {
+            host.addEventListener('mouseenter', function () { show(host); });
+            host.addEventListener('focusin', function () { show(host); });
+        }, map);
+        map.addEventListener('mouseleave', function () { show(null); });
+
+        consoleEl.hidden = false;
+        consoleEl.classList.toggle('is-floating', !!(floating && floating.matches));
+        render(parse(map.getAttribute('data-default')));
+    }
+
     function init() {
         initMenu();
+        initNetmap();
         initTypewriter();
         initReveal();
         initFilters();

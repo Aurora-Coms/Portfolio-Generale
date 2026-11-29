@@ -97,31 +97,79 @@ if ($proofs !== []) {
 $quick[] = ['Réponse', 'En général sous quelques jours'];
 
 // --- Carte réseau : une « VLAN » par famille, un « hôte » par projet ou étape ----
+// Chaque hôte porte une description courte (affichée sur la carte) et une fiche
+// détaillée (data-host, JSON) que la console sous la carte affiche au survol.
 $statusLed = static fn (string $s): string => 'led--' . status_badge($s);
+$clip      = static fn (string $t, int $n): string => mb_strlen($t) > $n ? rtrim(mb_substr($t, 0, $n - 1)) . '…' : $t;
+$projectHost = static function (array $p, int $vlanId, string $vlanName) use ($statusLed): array {
+    $tags  = array_map(static fn (array $t): string => (string) $t['name'], $p['tags'] ?? []);
+    $cats  = array_map(static fn (array $c): string => (string) $c['name'], $p['categories'] ?? []);
+    $rows  = [['vlan', $vlanId . ' · ' . $vlanName], ['état', status_label((string) $p['status'])]];
+    $date  = date_fr($p['project_date'] ?? null, 'month');
+    if ($date !== '') {
+        $rows[] = ['date', $date];
+    }
+    foreach (['role' => 'rôle', 'duration' => 'durée', 'outcome' => 'résultat'] as $field => $label) {
+        if (trim((string) ($p[$field] ?? '')) !== '') {
+            $rows[] = [$label, trim((string) $p[$field])];
+        }
+    }
+    if ($cats !== []) {
+        $rows[] = ['catégories', implode(' · ', $cats)];
+    }
+    if ($tags !== []) {
+        $rows[] = ['technos', implode(', ', $tags)];
+    }
+    $rows[] = ['résumé', (string) $p['summary']];
+    return [
+        'label' => (string) $p['title'], 'href' => '/projet/' . $p['slug'], 'led' => $statusLed((string) $p['status']),
+        'state' => status_label((string) $p['status']), 'desc' => (string) $p['summary'],
+        'tag'   => in_array('tp-ctf', array_column($p['categories'] ?? [], 'slug'), true) ? 'Lab' : '',
+        'rows'  => $rows,
+    ];
+};
 $vlans = [];
 if ($gameProjects !== []) {
-    $vlans[] = ['id' => 10, 'name' => 'Jeux Roblox', 'icon' => 'gamepad', 'hosts' => array_map(static fn (array $p): array => [
-        'label' => (string) $p['title'], 'href' => '/projet/' . $p['slug'], 'led' => $statusLed((string) $p['status']),
-        'state' => status_label((string) $p['status']), 'tag' => '',
-    ], $gameProjects)];
+    $vlans[] = ['id' => 10, 'name' => 'Jeux Roblox', 'icon' => 'gamepad',
+        'hosts' => array_map(static fn (array $p): array => $projectHost($p, 10, 'Jeux Roblox'), $gameProjects)];
 }
 if ($techProjects !== []) {
-    $vlans[] = ['id' => 20, 'name' => 'Réseau et systèmes', 'icon' => 'network', 'hosts' => array_map(static fn (array $p): array => [
-        'label' => (string) $p['title'], 'href' => '/projet/' . $p['slug'], 'led' => $statusLed((string) $p['status']),
-        'state' => status_label((string) $p['status']),
-        'tag' => in_array('tp-ctf', array_column($p['categories'], 'slug'), true) ? 'Lab' : '',
-    ], $techProjects)];
+    $vlans[] = ['id' => 20, 'name' => 'Réseau et systèmes', 'icon' => 'network',
+        'hosts' => array_map(static fn (array $p): array => $projectHost($p, 20, 'Réseau et systèmes'), $techProjects)];
 }
 if ($timelineAll !== []) {
-    $vlans[] = ['id' => 30, 'name' => 'Parcours', 'icon' => 'book', 'hosts' => array_map(static function (array $t): array {
+    $vlans[] = ['id' => 30, 'name' => 'Parcours', 'icon' => 'book', 'hosts' => array_map(static function (array $t) use ($clip): array {
         $precision = in_array($t['date_precision'] ?? '', ['day', 'month', 'year'], true) ? (string) $t['date_precision'] : 'month';
+        $period    = period_fr($t['start_date'] ?? null, $t['end_date'] ?? null, $precision);
+        $org       = trim((string) ($t['organization'] ?? ''));
+        $where     = trim($org . ($org !== '' && trim((string) ($t['location'] ?? '')) !== '' ? ', ' : '') . trim((string) ($t['location'] ?? '')));
+        // Texte brut sans puces de liste : « Missions types : diagnostic… ; remplacement… »
+        $plain     = App\Core\Markdown::plain((string) preg_replace('/^\s*[-*]\s+/m', '', (string) ($t['description'] ?? '')));
+        $plain     = trim((string) preg_replace('/\s+/u', ' ', $plain));
+        $rows      = [['vlan', '30 · Parcours'], ['type', timeline_type_label((string) ($t['type'] ?? 'other'))], ['période', $period]];
+        if ($where !== '') {
+            $rows[] = ['lieu', $where];
+        }
+        if ($plain !== '') {
+            $rows[] = ['résumé', $clip($plain, 260)];
+        }
         return [
             'label' => (string) $t['title'], 'href' => '/parcours#etape-' . (int) $t['id'],
-            'led' => ($t['end_date'] ?? null) === null ? 'led--progress' : 'led--done',
-            'state' => period_fr($t['start_date'] ?? null, $t['end_date'] ?? null, $precision), 'tag' => '',
+            'led'   => ($t['end_date'] ?? null) === null ? 'led--progress' : 'led--done',
+            'state' => $period, 'desc' => $where, 'tag' => '', 'rows' => $rows,
         ];
     }, $timelineAll)];
 }
+$hostCount = array_sum(array_map(static fn (array $v): int => count($v['hosts']), $vlans));
+$gateway = ['cmd' => 'show running-config', 'rows' => array_values(array_filter([
+    ['nom', $siteName],
+    ['rôle', setting('hero_title')],
+    $formation !== '' ? ['formation', $formation] : null,
+    $place !== '' ? ['localisation', $place] : null,
+    ['réseau', count($vlans) . ' VLAN · ' . $hostCount . ' machines'],
+    ['aide', 'Survolez ou sélectionnez une machine pour afficher sa fiche.'],
+], static fn ($r): bool => $r !== null && $r[1] !== ''))];
+$json = static fn (array $d): string => (string) json_encode($d, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 ?>
 <section class="hero" aria-labelledby="titre-accueil">
     <div class="wrap hero__grid">
@@ -195,10 +243,10 @@ if ($timelineAll !== []) {
     'eyebrow' => 'Vue d\'ensemble',
     'title'   => 'Mon réseau de projets',
     'id'      => 'titre-carte',
-    'lead'    => 'Chaque machine est un projet, un lab ou une étape de mon parcours, rangée dans son VLAN. Sélectionnez-en une pour l\'ouvrir.',
+    'lead'    => 'Chaque machine est un projet, un lab ou une étape de mon parcours, rangée dans son VLAN. Survolez-en une pour lire sa fiche dans la console, sélectionnez-la pour l\'ouvrir.',
 ]) ?>
-        <div class="netmap">
-            <div class="netmap__core">
+        <div class="netmap" data-netmap data-default="<?= e($json($gateway)) ?>">
+            <div class="netmap__core" data-host="<?= e($json($gateway)) ?>">
                 <span class="netmap__core-icon"><?= icon('network', 22) ?></span>
                 <span class="netmap__core-text"><span class="netmap__core-name"><?= e($siteName) ?></span><span class="netmap__ip" aria-hidden="true">10.0.0.1 · passerelle</span></span>
             </div>
@@ -207,13 +255,28 @@ if ($timelineAll !== []) {
                 <li class="netmap__vlan">
                     <h3 class="netmap__switch"><?= icon($vlan['icon'], 18) ?><span class="netmap__vlan-id">VLAN <?= (int) $vlan['id'] ?></span><?= e($vlan['name']) ?><span class="netmap__count"><?= count($vlan['hosts']) ?></span></h3>
                     <ul class="netmap__hosts">
-<?php foreach ($vlan['hosts'] as $i => $host): ?>
-                        <li><a class="netmap__host" href="<?= e($host['href']) ?>"><span class="netmap__led <?= e($host['led']) ?>" aria-hidden="true"></span><span class="netmap__host-name"><?= e($host['label']) ?><?php if ($host['tag'] !== ''): ?> <span class="netmap__tag"><?= e($host['tag']) ?></span><?php endif; ?></span><span class="netmap__host-meta"><span class="netmap__ip" aria-hidden="true">10.0.<?= (int) $vlan['id'] ?>.<?= 11 + $i ?></span><span class="netmap__state"><?= e($host['state']) ?></span></span></a></li>
+<?php foreach ($vlan['hosts'] as $i => $host):
+    $ip = '10.0.' . (int) $vlan['id'] . '.' . (11 + $i);
+?>
+                        <li class="netmap__host" data-host="<?= e($json(['cmd' => 'show host ' . $ip, 'title' => $host['label'], 'rows' => $host['rows']])) ?>">
+                            <span class="netmap__led <?= e($host['led']) ?>" aria-hidden="true"></span>
+                            <div class="netmap__host-body">
+                                <p class="netmap__host-title"><a class="netmap__host-link" href="<?= e($host['href']) ?>"><?= e($host['label']) ?></a><?php if ($host['tag'] !== ''): ?> <span class="netmap__tag"><?= e($host['tag']) ?></span><?php endif; ?></p>
+<?php if ($host['desc'] !== ''): ?>
+                                <p class="netmap__desc"><?= e($host['desc']) ?></p>
+<?php endif; ?>
+                                <p class="netmap__host-meta"><span class="netmap__ip" aria-hidden="true"><?= e($ip) ?></span><span class="netmap__state"><?= e($host['state']) ?></span></p>
+                            </div>
+                        </li>
 <?php endforeach; ?>
                     </ul>
                 </li>
 <?php endforeach; ?>
             </ul>
+            <div class="netmap__console" data-netmap-console aria-hidden="true" hidden>
+                <p class="netmap__console-bar"><span class="netmap__console-dots"><span></span><span></span><span></span></span>console · <?= e(mb_strtolower((string) strtok($siteName, ' '))) ?>@passerelle</p>
+                <div class="netmap__console-body" data-netmap-output></div>
+            </div>
             <ul class="netmap__legend" aria-label="Légende">
                 <li><span class="netmap__led led--done" aria-hidden="true"></span>Terminé</li>
                 <li><span class="netmap__led led--progress" aria-hidden="true"></span>En cours</li>

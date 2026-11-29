@@ -107,6 +107,37 @@ function theme(): string
 }
 
 /**
+ * Palettes d'accent des thèmes « pro » et « v3 » (réglage « accent ») :
+ * slug => [nom, famille, couleur principale]. Les couleurs complètes sont
+ * dans assets/css/pro.css, section « Palettes d'accent ».
+ *
+ * @return array<string, array{0:string, 1:string, 2:string}>
+ */
+function accents(): array
+{
+    return [
+        'indigo'    => ['Indigo', 'violet', '#4C35D4'],
+        'emeraude'  => ['Émeraude', 'vert', '#047857'],
+        'foret'     => ['Forêt', 'vert', '#166534'],
+        'sauge'     => ['Sauge', 'vert', '#476A55'],
+        'lagon'     => ['Lagon', 'vert', '#0F766E'],
+        'tilleul'   => ['Tilleul', 'vert', '#4D7C0F'],
+        'bordeaux'  => ['Bordeaux', 'rouge', '#9F1239'],
+        'carmin'    => ['Carmin', 'rouge', '#B91C1C'],
+        'brique'    => ['Brique', 'rouge', '#A63C1C'],
+        'framboise' => ['Framboise', 'rouge', '#BE185D'],
+        'ecarlate'  => ['Écarlate', 'rouge', '#C8102E'],
+    ];
+}
+
+/** Palette d'accent choisie (slug connu), « indigo » par défaut. */
+function accent(): string
+{
+    $value = setting('accent', 'indigo');
+    return array_key_exists($value, accents()) ? $value : 'indigo';
+}
+
+/**
  * Dossiers de vues à consulter, du plus précis au plus général :
  * « v3 » reprend tout ce qu'il ne redéfinit pas au thème « pro ».
  *
