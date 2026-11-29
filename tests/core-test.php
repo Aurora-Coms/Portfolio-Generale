@@ -111,7 +111,7 @@ check('Stage : bandeau désactivé', !internship_period_open(false, '2027-05-01'
 
 // --- Thèmes du site public ----------------------------------------------------
 putenv('PF_THEME');
-check('theme() par défaut', theme() === (in_array(App\Core\Config::get('theme'), ['classic', 'pro'], true) ? App\Core\Config::get('theme') : 'classic'));
+check('theme() par défaut', theme() === (in_array(App\Core\Config::get('theme'), ['classic', 'pro', 'v3'], true) ? App\Core\Config::get('theme') : 'classic'));
 putenv('PF_THEME=pro');
 check('theme() via PF_THEME', theme() === 'pro');
 $resolve = new ReflectionMethod(App\Core\View::class, 'resolve');
