@@ -81,7 +81,7 @@ $pages = [
         </div>
     </div>
     <div class="wrap footer__bottom">
-        <p>© <?= e(date('Y')) ?> <?= e($siteName) ?>. Tous droits réservés.</p>
+        <p>© <?= e(date('Y')) ?> <?= e($siteName) ?>. Tous droits réservés.<?php if (setting('dev_notice') === '1'): ?> Site en cours de développement : des pages et des contenus vont encore évoluer.<?php endif; ?></p>
         <p><a href="/mentions-legales">Mentions légales</a></p>
     </div>
 </footer>

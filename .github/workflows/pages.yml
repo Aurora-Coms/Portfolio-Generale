@@ -99,14 +99,16 @@ jobs:
             UPDATE settings SET setting_value = 'GitHub, Inc. (GitHub Pages)\n88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis\nhttps://pages.github.com'
             WHERE setting_key = 'legal_host';"
 
-      - name: Export statique
+      # Site officiel (racine) : version 3 depuis le 29/11/2026.
+      - name: Export statique (version 3, site officiel)
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PF_THEME: v3
         run: bash scripts/build-static.sh _site "$BASE_PATH"
 
-      # Version 2 du site (thème « pro », sobre et pleine largeur), publiée à
-      # côté de la version 1 sous /v2/ pour pouvoir comparer les deux.
-      # Ses balises « canonical » pointent vers les pages de la version 1.
+      # Version 2 du site (thème « pro », sobre et pleine largeur), gardée sous
+      # /v2/ pour comparaison. Ses balises « canonical » pointent vers le site
+      # officiel.
       - name: Export statique de la version 2 (/v2/)
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -116,8 +118,8 @@ jobs:
           bash scripts/build-static.sh _site/v2 "$BASE_PATH/v2"
           rm -f _site/v2/sitemap.xml _site/v2/robots.txt _site/v2/404.html _site/v2/.nojekyll
 
-      # Version 3 (thème « v3 » : version 2 + bloc « En 30 secondes », carte
-      # réseau des projets, fiches en étude de cas), publiée sous /v3/.
+      # Version 3 aussi sous /v3/ : les liens déjà partagés vers /v3/ restent
+      # valides (même contenu que la racine, « canonical » vers la racine).
       - name: Export statique de la version 3 (/v3/)
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}

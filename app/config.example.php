@@ -26,7 +26,7 @@ return [
     // 'pro' (version 2, sobre et pleine largeur) ou 'v3' (version 2 + preuves :
     // bloc « En 30 secondes », carte des projets, fiches en étude de cas).
     // N'affecte pas l'administration.
-    'theme' => 'classic',
+    'theme' => 'v3',
 
     // Base de données (hPanel > Bases de données > MySQL).
     // Sur Hostinger, le nom et l'utilisateur ressemblent à « u123456789_portfolio ».

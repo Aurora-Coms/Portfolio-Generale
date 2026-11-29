@@ -432,13 +432,14 @@ sécurité du contenu (CSP) est donc fournie par une balise `<meta>` dans chaque
 
 ### Trois apparences : versions 1, 2 et 3
 
-Le site public existe en deux apparences, avec exactement le même contenu :
+Le site public existe en trois apparences, avec exactement le même contenu. Depuis
+le 29/11/2026, **la version 3 est le site officiel** (racine de GitHub Pages) :
 
 | Thème | Style | Adresse sur GitHub Pages |
 |---|---|---|
-| `classic` (version 1) | sombre, façon éditeur de code (`profil.lua`, `-- commentaires`) | https://aurora-coms.github.io/Portfolio-Generale/ |
-| `pro` (version 2) | clair et sobre, pleine largeur d'écran, pensé pour les recruteurs | https://aurora-coms.github.io/Portfolio-Generale/v2/ |
-| `v3` (version 3) | version 2 + bloc « En 30 secondes », carte réseau des projets, fiches en étude de cas, preuves sur les cartes | https://aurora-coms.github.io/Portfolio-Generale/v3/ |
+| `v3` (version 3, **officielle**) | clair, pleine largeur, bloc « En bref » avec photo, carte réseau des projets, fiches en étude de cas | https://aurora-coms.github.io/Portfolio-Generale/ (aussi sous `/v3/`) |
+| `pro` (version 2) | clair et sobre, pleine largeur d'écran | https://aurora-coms.github.io/Portfolio-Generale/v2/ |
+| `classic` (version 1) | sombre, façon éditeur de code (`profil.lua`, `-- commentaires`) | plus publiée (voir ci-dessous) |
 
 Sur Hostinger, le choix se fait dans `app/config.php` : `'theme' => 'v3'` (ou
 `'pro'`, `'classic'`). L'administration ne change pas. Les gabarits de la version 2
@@ -447,13 +448,15 @@ version 3 dans `app/Views/themes/v3/` (elle reprend tout le reste de la version 
 feuilles de style : `pro.css`, puis `v3.css` pour la version 3.
 
 Quelle que soit la version, une période de stage dépassée n'est jamais affichée :
-le bandeau « Recherche de stage » disparaît le lendemain de la date de fin. Les pages `/v2/` indiquent la
-version 1 comme adresse de référence (`canonical`) : pas de contenu en double pour
+le bandeau « Recherche de stage » disparaît le lendemain de la date de fin. Les pages `/v2/` et `/v3/`
+indiquent la racine comme adresse de référence (`canonical`) : pas de contenu en double pour
 les moteurs de recherche.
 
-Pour faire de la version 2 la version principale de GitHub Pages : dans
-`.github/workflows/pages.yml`, exporter la racine avec `PF_THEME: pro` (et, si
-besoin, la version 1 sous `/v1/` avec `PF_THEME: classic`).
+Mention « En développement » (versions 2 et 3) : réglage `dev_notice`,
+Administration > Réglages > État du site. À décocher quand le site est terminé.
+
+Pour republier la version 1 : dans `.github/workflows/pages.yml`, ajouter un export
+sous `/v1/` avec `PF_THEME: classic` (sur le modèle de celui de `/v2/`).
 
 ## 5. Mettre le lien sur LinkedIn
 

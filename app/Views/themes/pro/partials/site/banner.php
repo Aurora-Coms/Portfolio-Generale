@@ -34,8 +34,8 @@ if ($from !== '' && $to !== '') {
             <span class="announce__dot" aria-hidden="true"></span>
             <span class="announce__long"><strong><?= e($title) ?></strong><?= $text !== '' ? ' ' . e($text) : '' ?><?= $period !== '' ? ', ' . e($period) : '' ?></span>
 <?php if ($period !== ''): ?>
-            <?php /* Téléphone : une seule ligne (« Stage du 17 mai au 25 juin 2027 »). */ ?>
-            <span class="announce__short"><strong>Stage</strong> <?= e($period) ?></span>
+            <?php /* Téléphone : une seule ligne (« Stage du 17 mai au 25 juin », sans l'année). */ ?>
+            <span class="announce__short"><strong>Stage</strong> <?= e(preg_replace('/\s\d{4}$/', '', $period) ?? $period) ?></span>
 <?php endif; ?>
         </p>
         <a class="announce__link" href="/contact?sujet=stage"><span>Proposer<span class="announce__long"> un stage</span></span><?= icon('arrow', 16) ?></a>

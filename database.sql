@@ -329,6 +329,7 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('site_name',        'Alexandre Derbez'),
 ('site_class',       'BTS CIEL · IR'),
 ('accent',           'lagon'),
+('dev_notice',       '1'),
 ('hero_kicker',      '-- Bonjour, je suis'),
 ('hero_title',       'Étudiant BTS CIEL option IR · Cybersécurité & Réseaux'),
 ('hero_tagline',     'En 1re année au Campus St Jean-Baptiste de La Salle à Avignon. Je m''intéresse aux réseaux, à la sécurité des systèmes et au développement de jeux en Lua sur Roblox Studio.'),

@@ -18,6 +18,7 @@ final class Setting
         'site_name'          => 'Alexandre Derbez',
         'site_class'         => 'BTS CIEL · IR',
         'accent'             => 'indigo',
+        'dev_notice'         => '0',
         'hero_kicker'        => '-- Bonjour, je suis',
         'hero_title'         => 'Étudiant BTS CIEL option IR · Cybersécurité & Réseaux',
         'hero_tagline'       => '',

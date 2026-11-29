@@ -86,6 +86,13 @@ $sizeLabel = static function (int $bytes): string {
 <?php endif; ?>
     </section>
 
+    <section class="form-section" aria-labelledby="reglages-etat">
+        <h2 class="section-title" id="reglages-etat">État du site</h2>
+        <?= partial('admin/switch', ['name' => 'dev_notice', 'label' => 'Afficher la mention « En développement »',
+            'checked' => old($old, 'dev_notice') === '1',
+            'hint' => 'Versions 2 et 3 : petite étiquette sous le nom dans l\'en-tête et phrase dans le pied de page. À décocher quand le site est terminé.']) ?>
+    </section>
+
     <section class="form-section" aria-labelledby="reglages-bandeau">
         <h2 class="section-title" id="reglages-bandeau">Bandeau de recherche de stage</h2>
         <?= partial('admin/switch', ['name' => 'banner_enabled', 'label' => 'Afficher le bandeau sur tout le site',

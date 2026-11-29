@@ -135,6 +135,10 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 
 ---
 
+### Site officiel et mention « En développement »
+- **[choisi]** Depuis le 29/11/2026, la version 3 est le site officiel (racine de GitHub Pages), à la demande d'Alexandre. La version 2 reste sous `/v2/`, la version 3 aussi sous `/v3/`.
+- **[choisi]** Mention « En développement » affichée (réglage `dev_notice`, Administration > Réglages > État du site) : étiquette sous le nom dans l'en-tête et phrase dans le pied de page. À décocher quand le site est terminé.
+
 ### Couleur du site (versions 2 et 3)
 - **[choisi]** Palette **Lagon** (#0F766E), choisie par Alexandre le 29/11/2026, parmi indigo, 5 verts (Émeraude, Forêt, Sauge, Lagon, Tilleul) et 5 rouges (Bordeaux, Carmin, Brique, Framboise, Écarlate). Réglage `accent` : Administration > Réglages > Couleur du site.
 - **[rédigé]** Schémas des labs, de Site Protégé-01 et illustrations de Cardverse et de l'OS redessinés aux couleurs de Lagon. La version 1 (thème sombre « éditeur de code ») garde son accent violet.

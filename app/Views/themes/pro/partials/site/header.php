@@ -35,8 +35,8 @@ $contactActive = is_current('/contact');
             <span class="logo__mark" aria-hidden="true"><?= e($initials !== '' ? $initials : 'P') ?></span>
             <span class="logo__text">
                 <span class="logo__name"><?= e($siteName) ?></span>
-<?php if ($role !== ''): ?>
-                <span class="logo__role"><?= e($role) ?></span>
+<?php if ($role !== '' || setting('dev_notice') === '1'): ?>
+                <span class="logo__role"><?= e($role) ?><?php if (setting('dev_notice') === '1'): ?><span class="dev-badge">En développement</span><?php endif; ?></span>
 <?php endif; ?>
             </span>
         </a>
