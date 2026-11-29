@@ -135,7 +135,8 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 ---
 
 ### Couleur du site (versions 2 et 3)
-- **[à choisir]** Palette d'accent : indigo (actuelle), 5 verts (Émeraude, Forêt, Sauge, Lagon, Tilleul) ou 5 rouges (Bordeaux, Carmin, Brique, Framboise, Écarlate). Réglage `accent` : Administration > Réglages > Couleur du site.
+- **[choisi]** Palette **Lagon** (#0F766E), choisie par Alexandre le 29/11/2026, parmi indigo, 5 verts (Émeraude, Forêt, Sauge, Lagon, Tilleul) et 5 rouges (Bordeaux, Carmin, Brique, Framboise, Écarlate). Réglage `accent` : Administration > Réglages > Couleur du site.
+- **[rédigé]** Schémas des labs, de Site Protégé-01 et illustrations de Cardverse et de l'OS redessinés aux couleurs de Lagon. La version 1 (thème sombre « éditeur de code ») garde son accent violet.
 
 ### Version 3 : bloc « En 30 secondes » de l'accueil
 - **[fourni]** Mobilité « Avignon et alentours, en train » (réglage `mobility`, Administration > À propos), d'après la maquette validée le 29/11/2026.

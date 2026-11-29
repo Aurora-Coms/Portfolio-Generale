@@ -1172,6 +1172,7 @@ body.has-dialog { overflow: hidden; }
     backdrop-filter: blur(8px);
 }
 .subnav__list {
+    position: relative; /* contient les libellés .sr-only (positionnés en absolu) dans la zone défilante */
     display: flex;
     gap: 6px;
     padding-block: 10px;
@@ -1503,6 +1504,7 @@ body.has-dialog { overflow: hidden; }
     color: var(--primary-ink);
     font-family: var(--font-mono);
     font-size: .86em;
+    overflow-wrap: anywhere; /* une longue commande ne doit pas élargir la page sur téléphone */
 }
 .prose pre {
     padding: 16px 18px;
