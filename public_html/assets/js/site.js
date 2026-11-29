@@ -579,11 +579,34 @@
             }
         }
 
+        // La fiche se ferme 1 seconde après que la souris a quitté les
+        // machines (ou que le focus a quitté la carte) ; revenir sur une
+        // machine avant ce délai l'empêche de se fermer.
+        var hideTimer = null;
+        function cancelHide() {
+            if (hideTimer) {
+                window.clearTimeout(hideTimer);
+                hideTimer = null;
+            }
+        }
+        function scheduleHide() {
+            cancelHide();
+            hideTimer = window.setTimeout(function () {
+                hideTimer = null;
+                show(null);
+            }, 1000);
+        }
+
         each('[data-host]', function (host) {
-            host.addEventListener('mouseenter', function () { show(host); });
-            host.addEventListener('focusin', function () { show(host); });
+            host.addEventListener('mouseenter', function () { cancelHide(); show(host); });
+            host.addEventListener('mouseleave', scheduleHide);
+            host.addEventListener('focusin', function () { cancelHide(); show(host); });
         }, map);
-        map.addEventListener('mouseleave', function () { show(null); });
+        map.addEventListener('focusout', function (event) {
+            if (!event.relatedTarget || !map.contains(event.relatedTarget)) {
+                scheduleHide();
+            }
+        });
 
         consoleEl.hidden = false;
         consoleEl.classList.toggle('is-floating', !!(floating && floating.matches));

@@ -165,7 +165,8 @@ $gateway = ['cmd' => 'show running-config', 'rows' => array_values(array_filter(
     ['nom', $siteName],
     ['rôle', setting('hero_title')],
     $formation !== '' ? ['formation', $formation] : null,
-    $place !== '' ? ['localisation', $place] : null,
+    // Console : la ville seule (« Avignon (84) » donne « Avignon »).
+    ['localisation', trim((string) preg_replace('/\s*\(.*\)\s*$/', '', setting('location')))],
     ['réseau', count($vlans) . ' VLAN · ' . $hostCount . ' machines'],
     ['aide', 'Survolez ou sélectionnez une machine pour afficher sa fiche.'],
 ], static fn ($r): bool => $r !== null && $r[1] !== ''))];
