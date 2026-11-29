@@ -430,7 +430,7 @@ deployment › Source : GitHub Actions**, puis onglet **Actions** › « Publier
 Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés ; la politique de
 sécurité du contenu (CSP) est donc fournie par une balise `<meta>` dans chaque page.
 
-### Deux apparences : version 1 et version 2
+### Trois apparences : versions 1, 2 et 3
 
 Le site public existe en deux apparences, avec exactement le même contenu :
 
@@ -438,11 +438,16 @@ Le site public existe en deux apparences, avec exactement le même contenu :
 |---|---|---|
 | `classic` (version 1) | sombre, façon éditeur de code (`profil.lua`, `-- commentaires`) | https://aurora-coms.github.io/Portfolio-Generale/ |
 | `pro` (version 2) | clair et sobre, pleine largeur d'écran, pensé pour les recruteurs | https://aurora-coms.github.io/Portfolio-Generale/v2/ |
+| `v3` (version 3) | version 2 + bloc « En 30 secondes », carte réseau des projets, fiches en étude de cas, preuves sur les cartes | https://aurora-coms.github.io/Portfolio-Generale/v3/ |
 
-Sur Hostinger, le choix se fait dans `app/config.php` : `'theme' => 'pro'` (ou
-`'classic'`). L'administration ne change pas. Les gabarits de la version 2 sont
-dans `app/Views/themes/pro/` (seules les vues qui diffèrent y sont), sa feuille de
-style dans `public_html/assets/css/pro.css`. Les pages `/v2/` indiquent la
+Sur Hostinger, le choix se fait dans `app/config.php` : `'theme' => 'v3'` (ou
+`'pro'`, `'classic'`). L'administration ne change pas. Les gabarits de la version 2
+sont dans `app/Views/themes/pro/` (seules les vues qui diffèrent y sont), ceux de la
+version 3 dans `app/Views/themes/v3/` (elle reprend tout le reste de la version 2) ;
+feuilles de style : `pro.css`, puis `v3.css` pour la version 3.
+
+Quelle que soit la version, une période de stage dépassée n'est jamais affichée :
+le bandeau « Recherche de stage » disparaît le lendemain de la date de fin. Les pages `/v2/` indiquent la
 version 1 comme adresse de référence (`canonical`) : pas de contenu en double pour
 les moteurs de recherche.
 

@@ -25,7 +25,7 @@ abstract class SiteController extends Controller
     /** Le bandeau « Recherche de stage » est-il activé ? */
     protected function internshipWanted(): bool
     {
-        return setting('banner_enabled') === '1';
+        return internship_active();
     }
 
     /**

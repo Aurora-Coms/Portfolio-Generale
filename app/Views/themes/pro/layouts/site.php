@@ -44,6 +44,9 @@ $flashes   = partial('site/flashes');
     <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= e(asset('css/pro.css')) ?>">
+<?php if (theme() === 'v3'): ?>
+    <link rel="stylesheet" href="<?= e(asset('css/v3.css')) ?>">
+<?php endif; ?>
     <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 </head>
 <body class="<?= e(trim('pro ' . $bodyClass)) ?>">

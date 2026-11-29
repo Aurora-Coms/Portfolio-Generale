@@ -24,6 +24,7 @@ final class AboutController extends AdminController
         $this->form([
             'about_text' => Setting::get('about_text'),
             'location'   => Setting::get('location'),
+            'mobility'   => Setting::get('mobility'),
         ]);
     }
 
@@ -32,6 +33,7 @@ final class AboutController extends AdminController
         $v = new Validator($_POST);
         $text     = $v->text('about_text', 'Texte de présentation', max: self::TEXT_MAX);
         $location = $v->string('location', 'Ville', max: 100);
+        $mobility = $v->string('mobility', 'Mobilité', max: 120);
 
         if ($v->fails()) {
             $this->form($_POST, $v->errors(), 422);
@@ -41,6 +43,7 @@ final class AboutController extends AdminController
         Setting::setMany([
             'about_text' => $text ?? '',
             'location'   => $location ?? '',
+            'mobility'   => $mobility ?? '',
         ]);
         $this->success('/admin/a-propos', 'Page « À propos » enregistrée.');
     }

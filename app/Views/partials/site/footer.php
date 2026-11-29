@@ -14,7 +14,7 @@ $links    = isset($links) && is_array($links) ? $links : ['linkedin' => '', 'git
 
 // « stage de mai à juin 2026 », calculé depuis les dates du stage recherché.
 $availability = '';
-if (setting('banner_enabled') === '1') {
+if (internship_active()) {
     $start = DateTimeImmutable::createFromFormat('!Y-m-d', setting('internship_start'));
     $end   = DateTimeImmutable::createFromFormat('!Y-m-d', setting('internship_end'));
     if ($start !== false) {

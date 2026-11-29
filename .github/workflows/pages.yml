@@ -116,6 +116,17 @@ jobs:
           bash scripts/build-static.sh _site/v2 "$BASE_PATH/v2"
           rm -f _site/v2/sitemap.xml _site/v2/robots.txt _site/v2/404.html _site/v2/.nojekyll
 
+      # Version 3 (thème « v3 » : version 2 + bloc « En 30 secondes », carte
+      # réseau des projets, fiches en étude de cas), publiée sous /v3/.
+      - name: Export statique de la version 3 (/v3/)
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PF_THEME: v3
+          STATIC_PORT: '8767'
+        run: |
+          bash scripts/build-static.sh _site/v3 "$BASE_PATH/v3"
+          rm -f _site/v3/sitemap.xml _site/v3/robots.txt _site/v3/404.html _site/v3/.nojekyll
+
       - name: Aucune erreur PHP journalisée
         run: |
           journal=app/storage/logs/php-errors.log

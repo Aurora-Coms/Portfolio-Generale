@@ -34,6 +34,10 @@ final class Markdown
             return "\n\x1A" . (count($codeBlocks) - 1) . "\x1A\n";
         }, $text) ?? $text;
 
+        // 2. Un titre forme toujours un bloc à lui seul, même sans ligne vide
+        //    autour (« ### Titre » suivi directement d'une liste).
+        $text = preg_replace('/^(#{3,4}[ \t]+\S.*)$/m', "\n$1\n", $text) ?? $text;
+
         $html   = [];
         $blocks = preg_split('/\n{2,}/', trim($text)) ?: [];
 

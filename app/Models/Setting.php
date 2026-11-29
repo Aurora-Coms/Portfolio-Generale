@@ -27,6 +27,7 @@ final class Setting
         'internship_end'     => '2026-06-26',
         'about_text'         => '',
         'location'           => 'Avignon (84)',
+        'mobility'           => '',
         'linkedin_url'       => '',
         'github_url'         => '',
         'contact_email'      => '',

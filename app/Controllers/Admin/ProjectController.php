@@ -42,6 +42,7 @@ final class ProjectController extends AdminController
     /** Champs texte du formulaire (pour réafficher la saisie après une erreur). */
     private const FORM_FIELDS = [
         'section', 'title', 'slug', 'summary', 'context', 'work_done', 'learnings',
+        'role', 'duration', 'outcome', 'repo_url',
         'youtube_id', 'external_url', 'external_label', 'status', 'project_date',
         'position', 'is_published', 'is_featured', 'new_tags',
     ];
@@ -235,6 +236,10 @@ final class ProjectController extends AdminController
         $context   = $v->text('context', 'Contexte', max: self::TEXT_MAX);
         $workDone  = $v->text('work_done', 'Ce que j\'ai fait', max: self::TEXT_MAX);
         $learnings = $v->text('learnings', 'Ce que j\'ai appris', max: self::TEXT_MAX);
+        $role      = $v->string('role', 'Rôle', max: 120);
+        $duration  = $v->string('duration', 'Durée', max: 60);
+        $outcome   = $v->string('outcome', 'Résultat', max: 200);
+        $repoUrl   = $v->url('repo_url', 'Code source');
         $youtube   = $v->youtubeId('youtube_id', 'Vidéo YouTube');
         $url       = $v->url('external_url', 'Lien externe');
         $label     = $v->string('external_label', 'Libellé du lien', max: 60);
@@ -256,6 +261,10 @@ final class ProjectController extends AdminController
                 'context'        => $context,
                 'work_done'      => $workDone,
                 'learnings'      => $learnings,
+                'role'           => $role,
+                'duration'       => $duration,
+                'outcome'        => $outcome,
+                'repo_url'       => $repoUrl,
                 'youtube_id'     => $youtube,
                 'external_url'   => $url,
                 'external_label' => $url !== null ? $label : null,

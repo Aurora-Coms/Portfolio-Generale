@@ -94,7 +94,7 @@ final class DashboardController extends AdminController
             $alerts[] = [
                 'type'    => 'warning',
                 'title'   => 'Bandeau de stage dépassé',
-                'message' => 'La date de fin de stage (' . date_fr($end) . ') est passée alors que le bandeau « Recherche de stage » est toujours affiché.',
+                'message' => 'La date de fin de stage (' . date_fr($end) . ') est passée : le bandeau « Recherche de stage » est masqué sur le site public. Indiquez les nouvelles dates pour l\'afficher de nouveau.',
                 'link'    => ['href' => '/admin/reglages', 'label' => 'Modifier les réglages'],
             ];
         }

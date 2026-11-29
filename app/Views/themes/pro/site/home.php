@@ -183,7 +183,9 @@ if ($skillCount === 0) {
     <div class="wrap cta-band__inner">
         <div>
             <h2 class="cta-band__title" id="titre-cta"><?= $internship !== '' ? 'Vous proposez un stage ' . e($internship) . ' ?' : 'Envie d\'échanger ?' ?></h2>
-            <p class="cta-band__text">Je recherche un stage en développement informatique ou en réseaux. Écrivez-moi, je vous réponds rapidement.</p>
+            <p class="cta-band__text"><?= $internship !== ''
+                ? 'Je recherche un stage en développement informatique ou en réseaux. Écrivez-moi, je vous réponds rapidement.'
+                : 'Une proposition de stage, une question sur un projet ou sur mon parcours : écrivez-moi, je vous réponds rapidement.' ?></p>
         </div>
         <div class="cta-band__actions">
             <a class="btn btn--light btn--lg" href="/contact?sujet=stage"><?= icon('mail') ?>Me contacter</a>

@@ -32,7 +32,7 @@ $icons = ['education' => 'book', 'internship' => 'tools', 'other' => 'star'];
     $period    = period_fr($entry['start_date'] ?? null, $entry['end_date'] ?? null, $precision);
     $desc      = $compact ? '' : trim((string) ($entry['description'] ?? ''));
 ?>
-    <li class="tl__item tl__item--<?= e($type) ?>"<?= $reveal ? ' data-reveal' : '' ?>>
+    <li class="tl__item tl__item--<?= e($type) ?>"<?= $compact ? '' : ' id="etape-' . (int) ($entry['id'] ?? 0) . '"' ?><?= $reveal ? ' data-reveal' : '' ?>>
         <p class="tl__date"><?= e(mb_strtoupper(mb_substr($period, 0, 1)) . mb_substr($period, 1)) ?></p>
         <span class="tl__marker" aria-hidden="true"><?= icon($icons[$type], 16) ?></span>
         <div class="tl__card">

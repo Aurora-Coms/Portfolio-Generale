@@ -21,7 +21,7 @@ foreach (array_slice(preg_split('/\s+/u', trim($siteName)) ?: [], 0, 2) as $word
 
 // « Disponible pour un stage du 18 mai au 26 juin 2026 ».
 $availability = '';
-if (setting('banner_enabled') === '1') {
+if (internship_active()) {
     $from = date_fr(setting('internship_start'));
     $to   = date_fr(setting('internship_end'));
     if ($from !== '' && $to !== '') {

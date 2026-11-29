@@ -43,13 +43,23 @@ final class HomeController extends SiteController
         $active = in_array($requested, array_column($categories, 'slug'), true) ? $requested : null;
 
         // Thème « pro » : chiffres clés, domaines de compétences et bloc « En bref ».
+        // Thème « v3 » : en plus, carte des projets (tous les projets publiés et
+        // tout le parcours) et nombre de labs (projets techniques « TP & CTF »).
         $extra = [];
-        if (theme() === 'pro') {
+        if (theme() !== 'classic') {
+            $games = Project::published('game');
+            $tech  = Project::published('tech');
             $extra = [
                 'themes'       => SkillTheme::tree(),
-                'projectCount' => count(Project::published('game')) + count(Project::published('tech')),
+                'projectCount' => count($games) + count($tech),
                 'facts'        => $this->facts(),
                 'internship'   => $this->internshipWanted() ? $this->internshipSentence() : '',
+                'gameProjects' => $games,
+                'techProjects' => $tech,
+                'labCount'     => count(array_filter($tech, static fn (array $p): bool =>
+                    in_array('tp-ctf', array_column($p['categories'], 'slug'), true))),
+                'timelineAll'  => TimelineEntry::published(),
+                'cvAvailable'  => $this->cvAvailable(),
             ];
         }
 

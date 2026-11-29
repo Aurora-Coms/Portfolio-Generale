@@ -155,6 +155,14 @@ check('Project::create : tags inexistants ignorés', $a['tag_ids'] === [$tLua, $
 check('Project::find : ids entiers', is_int($a['category_ids'][0]) && is_int($a['tag_ids'][0]));
 check('Project::find inexistant', Project::find(424242) === null);
 check('Project::create (tech) : catégorie « game » ignorée', Project::find($pT)['category_ids'] === [$cReseau]);
+check('Project : champs d\'étude de cas vides par défaut', $a['role'] === null && $a['duration'] === null && $a['outcome'] === null && $a['repo_url'] === null);
+Project::update($pT, $base + ['section' => 'tech', 'title' => 'Réseau VLAN', 'slug' => 'reseau-vlan', 'position' => 0,
+        'project_date' => '2024-03-01', 'is_published' => 1, 'is_featured' => 1,
+        'role' => 'TP en binôme', 'duration' => '2 séances', 'outcome' => 'VLAN fonctionnels', 'repo_url' => 'https://github.com/exemple/vlan'],
+    [$cReseau], [$tCisco, $tLinux]);
+$t = Project::find($pT);
+check('Project::update : champs d\'étude de cas enregistrés',
+    $t['role'] === 'TP en binôme' && $t['duration'] === '2 séances' && $t['outcome'] === 'VLAN fonctionnels' && $t['repo_url'] === 'https://github.com/exemple/vlan');
 check('Project::create transaction : échec => rien créé', throws(fn () => Project::create(
     $base + ['section' => 'game', 'title' => 'Doublon', 'slug' => 'jeu-a'], [$cRoblox], [])) && Project::counts()['game'] === 5);
 check('Project::create : youtube_id invalide refusé par la base', throws(fn () => Project::create(

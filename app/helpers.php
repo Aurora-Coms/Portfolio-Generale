@@ -64,8 +64,37 @@ function static_site(): bool
 }
 
 /**
- * Thème du site public : « classic » (version d'origine, style éditeur de code)
- * ou « pro » (version 2, sobre et pleine largeur). L'administration n'a qu'un thème.
+ * Faut-il annoncer la recherche de stage ? Le réglage banner_enabled doit valoir
+ * « 1 » et la période ne doit pas être terminée : une date dépassée n'est jamais
+ * affichée sur le site public (fin passée, ou début passé sans date de fin).
+ * Sans aucune date, l'annonce s'affiche sans période.
+ */
+function internship_active(?string $today = null): bool
+{
+    return internship_period_open(
+        setting('banner_enabled') === '1',
+        setting('internship_start'),
+        setting('internship_end'),
+        $today ?? date('Y-m-d'),
+    );
+}
+
+/** Règle de internship_active(), sans accès aux réglages (testable). */
+function internship_period_open(bool $enabled, string $start, string $end, string $today): bool
+{
+    if (!$enabled) {
+        return false;
+    }
+    $isDate = static fn (string $d): bool => preg_match('/^\d{4}-\d{2}-\d{2}$/', $d) === 1;
+    $last   = $isDate($end) ? $end : ($isDate($start) ? $start : '');
+    return $last === '' || $last >= $today;
+}
+
+/**
+ * Thème du site public : « classic » (version 1, style éditeur de code),
+ * « pro » (version 2, sobre et pleine largeur) ou « v3 » (version 2 + preuves :
+ * bloc « En 30 secondes », carte des projets, fiches en étude de cas).
+ * L'administration n'a qu'un thème.
  *
  * Réglage : 'theme' dans app/config.php. La variable d'environnement PF_THEME
  * l'emporte : l'export statique s'en sert pour générer les deux versions.
@@ -74,7 +103,22 @@ function theme(): string
 {
     $env   = getenv('PF_THEME');
     $value = is_string($env) && $env !== '' ? $env : (string) Config::get('theme', 'classic');
-    return in_array($value, ['classic', 'pro'], true) ? $value : 'classic';
+    return in_array($value, ['classic', 'pro', 'v3'], true) ? $value : 'classic';
+}
+
+/**
+ * Dossiers de vues à consulter, du plus précis au plus général :
+ * « v3 » reprend tout ce qu'il ne redéfinit pas au thème « pro ».
+ *
+ * @return list<string>
+ */
+function theme_chain(): array
+{
+    return match (theme()) {
+        'v3'    => ['v3', 'pro'],
+        'pro'   => ['pro'],
+        default => [],
+    };
 }
 
 /** Valeur d'un réglage du site. */

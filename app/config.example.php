@@ -22,8 +22,10 @@ return [
     // Sert aux liens absolus (Open Graph, sitemap, e-mails).
     'base_url' => 'https://www.votre-domaine.fr',
 
-    // Apparence du site public : 'classic' (version 1, style éditeur de code)
-    // ou 'pro' (version 2, sobre et pleine largeur). N'affecte pas l'administration.
+    // Apparence du site public : 'classic' (version 1, style éditeur de code),
+    // 'pro' (version 2, sobre et pleine largeur) ou 'v3' (version 2 + preuves :
+    // bloc « En 30 secondes », carte des projets, fiches en étude de cas).
+    // N'affecte pas l'administration.
     'theme' => 'classic',
 
     // Base de données (hPanel > Bases de données > MySQL).

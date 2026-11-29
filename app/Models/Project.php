@@ -20,6 +20,7 @@ final class Project
     /** Colonnes modifiables via create() / update() (liste blanche). */
     private const COLUMNS = [
         'section', 'title', 'slug', 'summary', 'context', 'work_done', 'learnings',
+        'role', 'duration', 'outcome', 'repo_url',
         'youtube_id', 'external_url', 'external_label', 'status', 'project_date',
         'is_published', 'is_featured', 'position',
     ];

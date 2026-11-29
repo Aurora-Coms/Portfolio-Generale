@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-if (setting('banner_enabled') !== '1') {
+if (!internship_active()) {
     return;
 }
 

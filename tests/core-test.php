@@ -96,6 +96,19 @@ check('date_fr 1er', date_fr('2026-05-01') === '1er mai 2026');
 check('period_fr en cours', period_fr('2025-09-01', null, 'year') === '2025 → en cours');
 check('str_limit', str_limit('Un texte assez long pour être coupé', 15) === 'Un texte assez…');
 
+// --- Markdown : titre collé à une liste ----------------------------------------
+$mdTitle = App\Core\Markdown::render("### Titre\n- un\n- deux\n### Autre\nTexte");
+check('Markdown : titre suivi d\'une liste sans ligne vide',
+    str_contains($mdTitle, '<h3>Titre</h3>') && str_contains($mdTitle, '<ul>') && str_contains($mdTitle, '<h3>Autre</h3>') && str_contains($mdTitle, '<p>Texte</p>') && !str_contains($mdTitle, '###'));
+check('Markdown : « ### » dans un bloc de code inchangé', str_contains(App\Core\Markdown::render("```\n### pas un titre\n```"), '### pas un titre'));
+
+// --- Recherche de stage : jamais de période dépassée ---------------------------
+check('Stage : période en cours affichée', internship_period_open(true, '2026-05-18', '2026-06-26', '2026-06-26'));
+check('Stage : période terminée masquée', !internship_period_open(true, '2026-05-18', '2026-06-26', '2026-06-27'));
+check('Stage : début passé sans fin masqué', !internship_period_open(true, '2026-05-18', '', '2026-05-19'));
+check('Stage : sans date, annonce sans période', internship_period_open(true, '', '', '2026-11-29'));
+check('Stage : bandeau désactivé', !internship_period_open(false, '2027-05-01', '2027-06-30', '2026-11-29'));
+
 // --- Thèmes du site public ----------------------------------------------------
 putenv('PF_THEME');
 check('theme() par défaut', theme() === (in_array(App\Core\Config::get('theme'), ['classic', 'pro'], true) ? App\Core\Config::get('theme') : 'classic'));
@@ -106,6 +119,11 @@ check('Thème pro : vue de page remplacée', str_ends_with($resolve->invoke(null
 check('Thème pro : partial remplacé', str_ends_with($resolve->invoke(null, 'partials/site/header'), '/Views/themes/pro/partials/site/header.php'));
 check('Thème pro : partial partagé conservé', str_ends_with($resolve->invoke(null, 'partials/site/gallery'), '/Views/partials/site/gallery.php'));
 check('Thème pro : administration jamais remplacée', str_ends_with($resolve->invoke(null, 'layouts/admin'), '/Views/layouts/admin.php'));
+putenv('PF_THEME=v3');
+check('theme() v3', theme() === 'v3' && theme_chain() === ['v3', 'pro']);
+check('Thème v3 : vue propre au v3', str_ends_with($resolve->invoke(null, 'site/home'), '/Views/themes/v3/site/home.php'));
+check('Thème v3 : vue héritée du thème pro', str_ends_with($resolve->invoke(null, 'site/skills'), '/Views/themes/pro/site/skills.php'));
+check('Thème v3 : partial d\'origine si aucun thème ne le redéfinit', str_ends_with($resolve->invoke(null, 'partials/site/gallery'), '/Views/partials/site/gallery.php'));
 putenv('PF_THEME=../../etc');
 check('theme() refuse une valeur inconnue', theme() === 'classic');
 check('Thème classic : vue d\'origine', str_ends_with($resolve->invoke(null, 'site/home'), '/Views/site/home.php'));

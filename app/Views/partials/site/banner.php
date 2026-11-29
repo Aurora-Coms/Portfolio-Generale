@@ -1,13 +1,14 @@
 <?php
 /**
- * Bandeau « Recherche de stage », affiché si le réglage banner_enabled vaut « 1 ».
+ * Bandeau « Recherche de stage », affiché si le réglage banner_enabled vaut « 1 »
+ * et que la période n'est pas terminée (internship_active()).
  * Sans variable : tout vient des réglages (banner_title, banner_text,
  * internship_start, internship_end).
  */
 
 declare(strict_types=1);
 
-if (setting('banner_enabled') !== '1') {
+if (!internship_active()) {
     return;
 }
 

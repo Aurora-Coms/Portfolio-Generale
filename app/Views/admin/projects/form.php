@@ -143,6 +143,27 @@ if ($isEdit) {
         </div>
     </section>
 
+    <section class="card card--pad stack" aria-labelledby="fs-cas">
+        <h2 class="section-title" id="fs-cas">Étude de cas</h2>
+        <p class="text-soft">Facultatif. Ces repères s'affichent en tête de la fiche du projet : un recruteur y voit en un coup d'œil votre rôle et le résultat.</p>
+        <div class="form-section">
+            <div class="form-row form-row--2">
+                <?= partial('site/field', ['name' => 'role', 'label' => 'Rôle', 'optional' => true, 'maxlength' => 120, 'counter' => true,
+                    'hint' => 'Ex. : Seul développeur, TP en binôme, Chef de projet (équipe de 3).',
+                    'value' => old($old, 'role'), 'error' => $err('role')]) ?>
+                <?= partial('site/field', ['name' => 'duration', 'label' => 'Durée', 'optional' => true, 'maxlength' => 60, 'counter' => true,
+                    'hint' => 'Ex. : 3 mois, 2 séances de TP.',
+                    'value' => old($old, 'duration'), 'error' => $err('duration')]) ?>
+            </div>
+            <?= partial('site/field', ['name' => 'outcome', 'label' => 'Résultat', 'optional' => true, 'maxlength' => 200, 'counter' => true,
+                'hint' => 'Chiffré si possible. Ex. : 1 200 visites sur Roblox, réseau IPv6 fonctionnel entre deux postes.',
+                'value' => old($old, 'outcome'), 'error' => $err('outcome')]) ?>
+            <?= partial('site/field', ['name' => 'repo_url', 'type' => 'url', 'label' => 'Code source', 'optional' => true, 'maxlength' => 255,
+                'placeholder' => 'https://github.com/…', 'hint' => 'Dépôt GitHub du projet (adresse en https://).',
+                'value' => old($old, 'repo_url'), 'error' => $err('repo_url'), 'attrs' => ['autocomplete' => 'off']]) ?>
+        </div>
+    </section>
+
     <section class="card card--pad stack" aria-labelledby="fs-medias">
         <h2 class="section-title" id="fs-medias">Vidéo et lien</h2>
         <div class="form-section">

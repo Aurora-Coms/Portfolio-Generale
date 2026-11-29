@@ -35,6 +35,13 @@ faites sont simplement ignorées.
 
 ## Liste des migrations
 
+### `2026-11-29-projets-etude-de-cas.sql` : fiches projet en étude de cas
+
+Ajoute à la table `projects` quatre colonnes facultatives : `role`, `duration`,
+`outcome` et `repo_url` (Administration > Projets > « Étude de cas »). Elles
+s'affichent en tête des fiches projet du thème « v3 ». Aucune donnée n'est
+modifiée ; relançable sans risque.
+
 ### `2026-11-03-themes-competences.sql` : thèmes de compétences
 
 Compétences réorganisées en **thèmes > sous-catégories > compétences**.

@@ -108,11 +108,26 @@ la confronter à ton code réel et supprimer ce qui ne correspond pas.
 - **[rédigé]** Résumé et contexte rédigés à partir de cette phrase (motivation, rôle de l'IA comme assistant) : à relire. Les sections « Ce que j'ai fait » et « Ce que j'ai appris » sont vides (masquées) tant que le projet n'a pas commencé.
 - **[supposé]** Rangé dans la catégorie Systèmes, tag « OS ».
 
+### Labs : 6 travaux pratiques (projets techniques, catégorie « TP & CTF »)
+Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google Drive), sans reprendre les questions ni les noms de personnes. Seules les étapes réellement répondues sont décrites.
+- **[fourni]** Interface, ports et services (TP Réseau n°1, étapes 0 et 4) ; Capture de trames tcpdump et Wireshark (étape 5) ; Scapy (étape 6) ; Git et GitHub (TP Programmation n°2) ; ESP32 sur Wokwi (co-enseignement, séance 2) ; Compilation C++ (TP n°1).
+- **[à confirmer]** Publication des TP : demander l'accord des professeurs. Pour retirer un lab : Administration > Projets > décocher « Publié ».
+- **[à confirmer]** Le TP de compilation C++ est daté d'octobre 2025, un an avant les autres TP (2026).
+- **[retiré volontairement]** Noms de camarades et d'enseignants, comptes de session, noms d'hôtes, organisation GitHub de la classe, et les identifiants trouvés dans `challenge.pcap` (de type « flag », à ne pas publier).
+- **[non publié]** Étapes 7 (DHCP) et 8 (IPv6) du TP Réseau, notebook sur les masques (exercices IP non faits), TD objets connectés : pas assez de réponses.
+- **[rédigé]** Schémas des 6 labs dessinés pour le site d'après les réponses (adresses IP privées de la salle conservées, adresse MAC de la passerelle retirée).
+- **[rédigé]** Champs d'étude de cas des labs : rôle « TP de BTS CIEL », résultat en une phrase. Les jeux n'en ont pas encore : à remplir (rôle, durée, nombre de joueurs ou de visites).
+
 ### Images des projets
 - **[fourni]** TARDIS : 3 captures (intérieur en couverture, extérieur, portes ouvertes). Portail du TVA : 1 capture. Textes alternatifs rédigés d'après les images : à relire.
 - **[rédigé]** Cardverse et « Réalisation d'un système d'exploitation aidé de l'IA » : **illustrations** dessinées pour le site (ce ne sont pas des captures du jeu ni de l'OS). Les valeurs affichées (coûts, points, classement, niveau 12) sont décoratives. À remplacer par de vraies captures quand elles existent (Administration > Projets > Images).
 
 ---
+
+### Version 3 : bloc « En 30 secondes » de l'accueil
+- **[fourni]** Mobilité « Avignon et alentours, en train » (réglage `mobility`, Administration > À propos), d'après la maquette validée le 29/11/2026.
+- **[à fournir]** Photo : déposer `public_html/uploads/profile/photo.webp` (carrée, au moins 240 px). Sans photo, les initiales s'affichent.
+- **[à fournir]** Nouvelles dates de recherche de stage : celles du 18 mai au 26 juin 2026 sont passées. Le bandeau, le bloc « En 30 secondes » et les appels à l'action les masquent automatiquement depuis le 27 juin 2026.
 
 ## 5. Parcours (Administration > Parcours)
 

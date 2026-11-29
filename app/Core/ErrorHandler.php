@@ -129,7 +129,7 @@ final class ErrorHandler
         return '<!doctype html><html lang="fr"><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width,initial-scale=1">'
             . '<meta name="robots" content="noindex"><title>' . $title . '</title>'
-            . '<link rel="stylesheet" href="/assets/css/' . (function_exists('theme') && \theme() === 'pro' ? 'pro' : 'site') . '.css"></head>'
+            . '<link rel="stylesheet" href="/assets/css/' . (function_exists('theme') && \theme() !== 'classic' ? 'pro' : 'site') . '.css"></head>'
             . '<body><main class="container section"><h1>' . $title . '</h1>'
             . '<p><a href="/">Retour à l\'accueil</a></p></main></body></html>';
     }

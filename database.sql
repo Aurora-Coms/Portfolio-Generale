@@ -134,6 +134,10 @@ CREATE TABLE projects (
     context         TEXT                         NULL,
     work_done       TEXT                         NULL,
     learnings       TEXT                         NULL,
+    role            VARCHAR(120)                 NULL     COMMENT 'Étude de cas : rôle (ex. Seul développeur, TP en binôme)',
+    duration        VARCHAR(60)                  NULL     COMMENT 'Étude de cas : durée (ex. 3 mois, 1 séance)',
+    outcome         VARCHAR(200)                 NULL     COMMENT 'Étude de cas : résultat, chiffré si possible',
+    repo_url        VARCHAR(255)                 NULL     COMMENT 'Code source (https), ex. dépôt GitHub',
     youtube_id      CHAR(11)                     NULL     COMMENT 'Identifiant YouTube seul (jamais d''URL ni d''iframe)',
     external_url    VARCHAR(255)                 NULL,
     external_label  VARCHAR(60)                  NULL,
@@ -333,6 +337,7 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 ('internship_start', '2026-05-18'),
 ('internship_end',   '2026-06-26'),
 ('location',         'Avignon (84)'),
+('mobility',         'Avignon et alentours, en train'),
 -- Liens et adresse de contact : à renseigner depuis l'administration.
 ('linkedin_url',     'https://www.linkedin.com/in/alexandre-derbez-9b32b4253/'),
 ('github_url',       'https://github.com/ADERBEZ'),
@@ -392,7 +397,17 @@ INSERT INTO tags (id, name, slug) VALUES
 (15, 'Packet Tracer',  'packet-tracer'),
 (16, 'Wireshark',      'wireshark'),
 (17, 'Git',            'git'),
-(18, 'OS',             'os');
+(18, 'OS',             'os'),
+-- Labs (travaux pratiques)
+(19, 'tcpdump', 'tcpdump'),
+(20, 'nmap', 'nmap'),
+(21, 'netcat', 'netcat'),
+(22, 'Python', 'python'),
+(23, 'Scapy', 'scapy'),
+(24, 'GitHub', 'github'),
+(25, 'ESP32', 'esp32'),
+(26, 'Wokwi', 'wokwi'),
+(27, 'C/C++', 'c-cpp');
 
 -- -----------------------------------------------------------------------------
 --  Projets de jeux (section game)
@@ -590,6 +605,167 @@ NULL,
 NULL, NULL, NULL, 'planned', NULL, 1, 1, 1);
 
 -- -----------------------------------------------------------------------------
+--  Labs : travaux pratiques du BTS CIEL (section tech, catégorie « TP & CTF »)
+--    6 à 11 : rédigés d'après les TP d'Alexandre (voir docs/CONTENU-A-VERIFIER.md)
+-- -----------------------------------------------------------------------------
+INSERT INTO projects (id, section, title, slug, summary, context, work_done, learnings,
+                      role, duration, outcome, repo_url,
+                      youtube_id, external_url, external_label, status, project_date,
+                      is_published, is_featured, position) VALUES
+(6, 'tech', 'Interface réseau, ports et services sous Linux', 'interface-ports-services-linux',
+'Relevé de l''état du lien physique avec ethtool, puis identification des services et ports ouverts d''un poste Linux avec ss, nmap et netcat.',
+'Première partie du TP Réseau n°1, sur un poste Linux de la salle. L''objectif était de vérifier l''interface réseau et son lien physique, puis de repérer quels services écoutent sur la machine et sur quels ports, uniquement en ligne de commande (`ethtool`, `ss`, `nmap`, `nc`).',
+'### Lien physique
+- J''ai relevé avec `ethtool` : **100 Mb/s**, **full duplex**, auto-négociation active, port paire torsadée, lien détecté.
+
+### Services et ports
+- `grep -w "https" /etc/services` : le service HTTPS utilise le port **443/tcp**.
+- `ss -tulpn` : liste des sockets TCP et UDP en écoute, en IPv4 et IPv6.
+- J''ai repéré le résolveur DNS local sur `127.0.0.53:53`, à la fois en **TCP** (LISTEN) et en **UDP**.
+
+### Tests de ports
+- `nc -zv <serveur> 80` : connexion réussie. `nc -zv <serveur> 443` : connexion refusée.
+- `nmap 127.0.0.1` : **7 ports ouverts** (21 ftp, 22 ssh, 80 http, 111 rpcbind, 631 ipp, 2049 nfs, 3306 mysql), 993 fermés.
+
+### Vérification
+- Les ports 21, 22 et 631 trouvés par nmap apparaissent aussi dans la sortie de `ss`.',
+'- Contrôler la couche physique (débit, duplex, lien) avant de chercher une panne plus haut.
+- Associer un service, un port et un protocole de transport.
+- Un même service peut écouter en TCP et en UDP (DNS, port 53).
+- Utiliser `nc` et `nmap` pour connaître les ports réellement exposés d''une machine.',
+'TP de BTS CIEL', NULL, '7 ports ouverts identifiés et recoupés entre nmap et ss', NULL,
+NULL, NULL, NULL, 'done', '2026-10-01', 1, 0, 2),
+(7, 'tech', 'Capture et analyse de trames avec tcpdump et Wireshark', 'capture-trames-tcpdump-wireshark',
+'Capture de trafic ICMP, DNS et HTTP avec tcpdump, décodage des en-têtes Ethernet, IP et TCP, puis analyse d''un fichier pcap suspect avec Wireshark.',
+'Étape 5 du TP Réseau n°1. Sur un poste Linux de la salle, j''ai capturé le trafic réel avec `tcpdump` pour observer l''encapsulation (Ethernet, IP, ICMP/UDP/TCP), puis analysé des fichiers de capture avec Wireshark. La dernière partie était une mise en situation : analyser un fichier `challenge.pcap` pour vérifier si un serveur web subissait une attaque.',
+'### Ethernet et ICMP
+- `tcpdump -D` : interface de la salle `enp0s3`.
+- `sudo tcpdump -i enp0s3 -e -n icmp` pendant un ping vers 8.8.8.8 : MAC source et destination, EtherType `0x0800` (IPv4).
+- En comparant un ping vers 8.8.8.8 et un ping vers la passerelle (192.168.49.253), la **MAC de destination reste celle de la passerelle**. Seule l''IP de destination change.
+- Le FCS n''apparaît pas : la trame fait 98 octets (14 + 20 + 8 + 56). La carte réseau vérifie le FCS et le retire avant de transmettre la trame.
+
+### En-tête IP
+- Avec `-XX`, j''ai décodé l''hexadécimal : `45` donne version 4 et IHL 5 (20 octets), `c0 a8 34 27` donne 192.168.52.39.
+- Avec `-v` : TTL 64, protocole ICMP (1). Codes protocole : TCP = 6, UDP = 17.
+
+### DNS et HTTP
+- `sudo tcpdump -n -vvv port 53` pendant `host www.cisco.com` : requête et réponse en **UDP** vers le serveur DNS, chaîne de **CNAME** puis enregistrement A.
+- Requête HTTP tapée à la main avec `printf ''GET / HTTP/1.1...'' | nc -4 example.com 80`, capturée avec `tcpdump -w capture_http.pcap port 80` et relue avec `tcpdump -r`.
+- Handshake identifié (SYN, SYN-ACK, ACK avec les numéros de séquence) et **13 trames** comptées : 3 d''ouverture, 7 d''échange, 3 de fermeture.
+- Wireshark, *Suivre > Flux TCP* : échange reconstitué (`HTTP/1.1 200 OK`, `Server: cloudflare`).
+
+### Mise en situation : challenge.pcap
+- Serveur : `192.168.20.10:8080`.
+- Requêtes vers `/login` : GET, puis HEAD, puis POST. `Content-Length: 3622` pour l''index.
+- Le mot de passe du client apparaît **en clair** dans le `POST /login`.',
+'- Distinguer l''adresse MAC (prochain saut) de l''adresse IP (destination finale).
+- Lire un en-tête IPv4 directement en hexadécimal.
+- Reconnaître DNS sur UDP/53, HTTP sur TCP, et les phases d''une connexion TCP.
+- Capturer avec tcpdump, reconstituer un flux avec Wireshark.
+- J''ai constaté qu''un identifiant envoyé en HTTP se lit dans une capture : d''où l''intérêt du chiffrement.',
+'TP de BTS CIEL', 'Plusieurs séances', 'Échange HTTP reconstitué et mot de passe en clair repéré dans une capture', NULL,
+NULL, NULL, NULL, 'done', '2026-11-01', 1, 0, 3),
+(8, 'tech', 'Forger et envoyer des paquets ICMP et DNS avec Scapy', 'forger-paquets-scapy',
+'Construction couche par couche de paquets ICMP et DNS en Python avec Scapy, envoi, lecture des réponses et capture de trafic avec sniff().',
+'Étape 6 du TP Réseau n°1. J''ai utilisé la bibliothèque Python **Scapy** (`python -m scapy`) sur un poste Windows pour construire des paquets champ par champ, les envoyer sur le réseau de la salle et analyser les réponses.',
+'### Construire un paquet
+- `paquet = IP(dst="127.0.0.1") / ICMP()`, puis `.show()`, `hexdump()` et `ls()` : ttl = 64, proto = icmp (1), ICMP type 8.
+- Avant l''envoi, `len` et `chksum` valent `None` : Scapy les calcule à l''émission.
+
+### Envoyer et recevoir
+- `sr1(IP(dst="127.0.0.1") / ICMP(), timeout=3)` : réponse `echo-reply`.
+- `IP(dst="192.168.49.253")/ICMP()/"Bonjour"` vers la passerelle : la réponse renvoie la charge `b''Bonjour''` et `.src` vaut bien 192.168.49.253.
+
+### Requête DNS forgée
+- `IP(dst="192.168.48.250") / UDP(dport=53) / DNS(rd=1, qd=DNSQR(qname="www.lasalle84.net"))`, envoyée avec `sr1()`.
+- `ancount` = 1, `rdata` = **128.65.195.96** (type A, TTL 300).
+
+### Capturer
+- `sniff(iface=..., filter="icmp", count=2)` sur l''interface de la route par défaut (`conf.route.route("0.0.0.0")[0]`) pendant `ping -n 2 8.8.8.8` : echo-request et echo-reply capturés.
+
+### Vérification
+- `nslookup` donne la même adresse IPv4 que ma requête Scapy.',
+'- Visualiser l''encapsulation en empilant les couches avec `/`.
+- Voir les champs calculés automatiquement à l''envoi (longueur, checksum).
+- Construire une requête DNS à la main et lire `ancount` et `rdata`.
+- Disposer d''un outil pour générer un trafic précis, utile pour tester un réseau ou un filtrage.',
+'TP de BTS CIEL', NULL, 'Requête DNS forgée à la main, même réponse que nslookup', NULL,
+NULL, NULL, NULL, 'done', NULL, 1, 0, 4),
+(9, 'tech', 'Premiers pas avec Git et GitHub : dépôt, commit, tag et push', 'git-github-premiers-pas',
+'Configuration de Git, création d''un dépôt local, étiquette de version, puis clone, commit et push vers un dépôt distant GitHub.',
+'TP Programmation n°2, sur un poste Linux de la salle. L''objectif était de prendre en main la gestion de versions : configurer Git, versionner un petit projet C++ documenté en Markdown, marquer une version, puis synchroniser le travail avec un dépôt distant sur GitHub.',
+'### Configuration
+- `git --version` (2.25.1), puis `cat ~/.gitconfig` et `git config --list` : nom, e-mail, éditeur `vim`, couleurs.
+
+### Dépôt local
+- `mkdir tp2-git`, puis lecture des droits avec `ls -ld` : `drwxrwxr-x` (répertoire, rwx pour le propriétaire et le groupe, r-x pour les autres).
+- `git init`, puis vérification du dossier `.git` avec `ls -al` et `tree -L 1 .git`.
+
+### Version 1.0
+- `git tag -a 1.0 -m ''La version 1.0''`, puis `git tag` et `git show 1.0` : le tag pointe sur le commit qui ajoute le `README.md` (instructions `g++`).
+
+### GitHub
+- `git clone` du dépôt distant, puis `git status` : `.gitignore`, `README.md` et `bienvenue.cpp` non suivis.
+- `git add README.md` et `git commit -m "Ajout de README.md"` (commit racine).
+- Vérification que la modification faite sur le dépôt distant apparaît dans le README local.
+- Remplacement du README, puis `git push` : 5 objets envoyés, `git status` à jour avec `origin/master`.
+
+### Bilan
+- Tableau des notions (commit, index, HEAD, tag, origin) et des commandes associées.',
+'- Le cycle répertoire de travail → index → commit → dépôt distant.
+- Lire les permissions Unix d''un répertoire.
+- Marquer une version avec un tag annoté.
+- Interpréter `git status` et synchroniser avec un dépôt distant.',
+'TP de BTS CIEL', '2 séances', 'Dépôt versionné, version 1.0 étiquetée et envoyée sur GitHub', NULL,
+NULL, NULL, NULL, 'done', '2026-10-01', 1, 0, 5),
+(10, 'tech', 'ESP32 sur Wokwi : mesure de température et LED d''alerte', 'esp32-wokwi-temperature-led',
+'Simulation sur Wokwi d''un ESP32 qui lit une thermistance CTN, affiche la température et pilote une LED rouge puis une LED RGB selon des seuils.',
+'Séance 2 du co-enseignement STI / Physique. Sans matériel, avec le simulateur en ligne **Wokwi**, j''ai programmé un ESP32 (C/C++, framework Arduino) pour lire un capteur de température analogique et signaler la température avec des LED.',
+'### Recherche et calculs
+- ESP32-WROOM (≈ 3 € le module) comparé au Raspberry Pi Pico 2 W (≈ 7 €) : nombre de GPIO, entrées analogiques en CAN 12 bits.
+- Résistance série de la LED : I = (3,3 - 2) / 220 ≈ 6 mA. Clignotement 500 ms / 500 ms : f = 1 Hz.
+- CTN : résistance non proportionnelle, décroissante (β = 3950 K), 10 kΩ à 25 °C.
+
+### Montage et programme
+- Capteur NTC : VCC sur 3V3, GND, OUT sur **GPIO 34**.
+- `analogReadResolution(12)`, conversion de 0 à 4095 en °C (1023 remplacé par 4095), affichage série à 115200 bauds.
+- LED rouge sur GPIO 2 (220 Ω), allumée au-dessus de 30 °C.
+- LED RGB à cathode commune sur GPIO 25/26/27 : bleu < 18 °C, vert de 18 à 26 °C, rouge > 26 °C.
+
+### Vérification
+- 10, 24, 25 et 35 °C réglés dans Wokwi et correctement affichés. LED rouge allumée à 35 °C, éteinte à 25 °C. RGB : bleu à 10 °C, vert à 24 °C, rouge à 35 °C.',
+'- Adapter une formule à la résolution du CAN.
+- Dimensionner la résistance d''une LED avec la loi d''Ohm.
+- Structurer un programme `setup()` / `loop()` avec des seuils.
+- Valider un montage en simulation avant le matériel.',
+'TP de BTS CIEL', NULL, 'Seuils vérifiés en simulation à 10, 24, 25 et 35 °C', NULL,
+NULL, NULL, NULL, 'done', NULL, 1, 0, 6),
+(11, 'tech', 'Chaîne de compilation C++ sous Linux : de la source à l''exécutable', 'compilation-cpp-linux',
+'Premier programme C++ compilé en deux étapes avec g++, analyse des fichiers produits (objdump, ldd), correction d''un programme et archivage tar/gzip.',
+'TP n°1 de programmation, sur un poste Linux (Ubuntu, g++ 9.4.0). L''objectif était de travailler en ligne de commande, d''écrire un premier programme C++ et de comprendre chaque étape de la fabrication d''un exécutable.',
+'### Fichiers
+- `mkdir`, `touch`, `ls -l`, `file`, `stat`, puis `mv` pour renommer le fichier en `.cpp`.
+
+### Compilation
+- `g++ -Wall -c hello-world.cpp` produit le fichier objet `.o`. `g++ -Wall -o hello-world.out hello-world.o` produit l''exécutable, qui affiche `Hello world!`.
+
+### Analyse
+- `file` sur la source, l''objet et l''exécutable. `hexdump -C` sur la source. `objdump -d` sur l''objet (elf64-x86-64). `ldd` sur l''exécutable (`libstdc++`, `libc`).
+
+### Évolution et correction
+- Version 2 avec `cin` et une boucle `for`, testée avec 5.
+- Programme corrigé, compilé avec `-Wall` : 10 / 3 = 3, reste 1, division réelle 3.33333.
+
+### Archivage
+- `tar -cvf`, `gzip` (de 40 à 4 blocs), puis test de l''extraction dans `/tmp`.',
+'- Distinguer compilation et édition de liens.
+- Inspecter des fichiers avec `file`, `hexdump`, `objdump`, `ldd`.
+- Division entière et division réelle en C++.
+- Archiver et vérifier une archive avec `tar` et `gzip`.',
+'TP de BTS CIEL', '1 séance', 'Exécutable construit en deux étapes, puis analysé avec objdump et ldd', NULL,
+NULL, NULL, NULL, 'done', '2025-10-01', 1, 0, 7);
+
+-- -----------------------------------------------------------------------------
 --  Liaisons projets <-> catégories
 --  La jointure sur la section garantit qu'un projet de jeux n'est rangé que
 --  dans des catégories de jeux (et inversement).
@@ -602,7 +778,13 @@ WHERE (p.slug = 'tardis'                AND c.slug IN ('roblox', 'sci-fi-tempore
    OR (p.slug = 'portail-du-tva'     AND c.slug IN ('roblox', 'sci-fi-temporel'))
    OR (p.slug = 'cardverse'             AND c.slug IN ('roblox', 'systemes-de-jeu'))
    OR (p.slug = 'os-fondationnaire'     AND c.slug IN ('roblox', 'systemes-de-jeu'))
-   OR (p.slug = 'systeme-d-exploitation-aide-de-l-ia' AND c.slug IN ('systemes'));
+   OR (p.slug = 'systeme-d-exploitation-aide-de-l-ia' AND c.slug IN ('systemes'))
+   OR (p.slug = 'interface-ports-services-linux' AND c.slug IN ('tp-ctf', 'reseau', 'systemes'))
+   OR (p.slug = 'capture-trames-tcpdump-wireshark' AND c.slug IN ('tp-ctf', 'reseau', 'cybersecurite'))
+   OR (p.slug = 'forger-paquets-scapy' AND c.slug IN ('tp-ctf', 'reseau', 'cybersecurite'))
+   OR (p.slug = 'git-github-premiers-pas' AND c.slug IN ('tp-ctf', 'systemes'))
+   OR (p.slug = 'esp32-wokwi-temperature-led' AND c.slug IN ('tp-ctf', 'systemes'))
+   OR (p.slug = 'compilation-cpp-linux' AND c.slug IN ('tp-ctf', 'systemes'));
 
 -- -----------------------------------------------------------------------------
 --  Liaisons projets <-> tags
@@ -615,7 +797,13 @@ WHERE (p.slug = 'tardis'                AND t.slug IN ('lua', 'luau', 'roblox-st
    OR (p.slug = 'portail-du-tva'     AND t.slug IN ('lua', 'luau', 'roblox-studio', 'remoteevents', 'tweenservice'))
    OR (p.slug = 'cardverse'             AND t.slug IN ('lua', 'luau', 'roblox-studio', 'datastore', 'remoteevents', 'modulescripts', 'interface-ui'))
    OR (p.slug = 'os-fondationnaire'     AND t.slug IN ('lua', 'roblox-studio', 'os'))
-   OR (p.slug = 'systeme-d-exploitation-aide-de-l-ia' AND t.slug IN ('os'));
+   OR (p.slug = 'systeme-d-exploitation-aide-de-l-ia' AND t.slug IN ('os'))
+   OR (p.slug = 'interface-ports-services-linux' AND t.slug IN ('reseau', 'linux', 'nmap', 'netcat'))
+   OR (p.slug = 'capture-trames-tcpdump-wireshark' AND t.slug IN ('reseau', 'linux', 'tcpdump', 'wireshark'))
+   OR (p.slug = 'forger-paquets-scapy' AND t.slug IN ('reseau', 'python', 'scapy', 'windows'))
+   OR (p.slug = 'git-github-premiers-pas' AND t.slug IN ('git', 'github', 'linux'))
+   OR (p.slug = 'esp32-wokwi-temperature-led' AND t.slug IN ('esp32', 'wokwi', 'c-cpp'))
+   OR (p.slug = 'compilation-cpp-linux' AND t.slug IN ('c-cpp', 'linux'));
 
 -- -----------------------------------------------------------------------------
 --  Images des projets (captures d'Alexandre, ré-encodées en WebP par
@@ -634,7 +822,19 @@ INSERT INTO project_images (project_id, filename, thumb_filename, alt_text, widt
 (3, '1f79b5b34eace86077cd030b9e5ec1da.webp', '1f79b5b34eace86077cd030b9e5ec1da-thumb.webp',
  'Illustration de Cardverse : trois cartes de factions différentes en éventail, le classement de la saison et une barre d''expérience.', 1600, 900, 0),
 (5, '8619459bbe648835b025cd18804cce77.webp', '8619459bbe648835b025cd18804cce77-thumb.webp',
- 'Illustration : démarrage d''un système d''exploitation dans un terminal, architecture en couches jusqu''au noyau et bulle « assistant IA ».', 1600, 900, 0);
+ 'Illustration : démarrage d''un système d''exploitation dans un terminal, architecture en couches jusqu''au noyau et bulle « assistant IA ».', 1600, 900, 0),
+(6, 'a1018827d2caba4405088d25993c07ec.webp', 'a1018827d2caba4405088d25993c07ec-thumb.webp',
+ 'Schéma du lab : poste Linux en 100 Mb/s full duplex, ports ouverts trouvés par nmap et ss, test des ports 80 et 443 d''un serveur web avec netcat.', 1600, 900, 0),
+(7, '89f64f90879c21f0f275a0d0a0d514e9.webp', '89f64f90879c21f0f275a0d0a0d514e9-thumb.webp',
+ 'Schéma du lab : le poste capture avec tcpdump les échanges ICMP, DNS et HTTP qui passent par la passerelle, et le handshake TCP SYN, SYN-ACK, ACK.', 1600, 900, 0),
+(8, 'cb3167b4605e9a91614485ee63eb047e.webp', 'cb3167b4605e9a91614485ee63eb047e-thumb.webp',
+ 'Schéma du lab : un poste Windows avec Scapy envoie des paquets ICMP et une requête DNS construite couche par couche (IP, UDP, DNS).', 1600, 900, 0),
+(9, '901f6162d0b3f2cf3022de22956b6c37.webp', '901f6162d0b3f2cf3022de22956b6c37-thumb.webp',
+ 'Schéma du lab : répertoire de travail, index, dépôt local avec le tag 1.0, puis GitHub, reliés par git add, git commit, git push et git clone.', 1600, 900, 0),
+(10, '40027b9a1da3522620a256f3cc72a0b5.webp', '40027b9a1da3522620a256f3cc72a0b5-thumb.webp',
+ 'Schéma du lab : ESP32 relié à un capteur de température NTC, à une LED rouge d''alerte et à une LED RGB qui change de couleur selon la température.', 1600, 900, 0),
+(11, 'b301da4a432f9e91057655095e68fd47.webp', 'b301da4a432f9e91057655095e68fd47-thumb.webp',
+ 'Schéma du lab : fichier source C++, fichier objet puis exécutable produits par g++, avec l''édition de liens vers libstdc++ et libc.', 1600, 900, 0);
 
 -- -----------------------------------------------------------------------------
 --  Parcours (timeline). Affichage par date de début décroissante, puis position.

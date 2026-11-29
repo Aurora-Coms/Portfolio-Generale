@@ -86,15 +86,17 @@ final class View
     /**
      * Fichier d'une vue. Avec un thème autre que « classic », une vue du site
      * public (site/…, partials/site/…, layouts/site) est d'abord cherchée dans
-     * app/Views/themes/<thème>/ ; sinon la vue d'origine est utilisée.
+     * app/Views/themes/<thème>/ (puis dans les thèmes dont il hérite, voir
+     * theme_chain()) ; sinon la vue d'origine est utilisée.
      */
     private static function resolve(string $template): string
     {
-        $theme = \theme();
-        if ($theme !== 'classic' && preg_match('#^(?:site|partials/site|layouts/site)(?:/|$)#', $template)) {
-            $themed = APP_PATH . '/Views/themes/' . $theme . '/' . $template . '.php';
-            if (is_file($themed)) {
-                return $themed;
+        if (preg_match('#^(?:site|partials/site|layouts/site)(?:/|$)#', $template)) {
+            foreach (\theme_chain() as $theme) {
+                $themed = APP_PATH . '/Views/themes/' . $theme . '/' . $template . '.php';
+                if (is_file($themed)) {
+                    return $themed;
+                }
             }
         }
         return APP_PATH . '/Views/' . $template . '.php';

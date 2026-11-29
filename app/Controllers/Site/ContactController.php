@@ -172,7 +172,7 @@ final class ContactController extends SiteController
      */
     private function internshipSubject(): string
     {
-        $sentence = $this->internshipSentence();
+        $sentence = $this->internshipWanted() ? $this->internshipSentence() : '';
         if ($sentence === '') {
             return 'Proposition de stage';
         }

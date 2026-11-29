@@ -37,6 +37,11 @@ declare(strict_types=1);
             'value' => old($old, 'location'), 'error' => $errors['location'] ?? '',
             'attrs' => ['autocomplete' => 'address-level2'],
         ]) ?>
+        <?= partial('site/field', [
+            'name' => 'mobility', 'label' => 'Mobilité', 'optional' => true, 'maxlength' => 120, 'counter' => true,
+            'hint' => 'Où et comment vous pouvez vous déplacer pour un stage, ex. Avignon et alentours, en train. Affichée dans le bloc « En 30 secondes » de l\'accueil (version 3).',
+            'value' => old($old, 'mobility'), 'error' => $errors['mobility'] ?? '',
+        ]) ?>
         <div class="form__actions">
             <button class="btn btn--primary" type="submit"><?= icon('check', 16) ?>Enregistrer</button>
         </div>
