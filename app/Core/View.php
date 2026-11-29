@@ -62,7 +62,7 @@ final class View
         if (!preg_match('#^[a-z0-9_-]+(?:/[a-z0-9_-]+)*$#', $template)) {
             throw new RuntimeException('Nom de vue invalide : ' . $template);
         }
-        $file = APP_PATH . '/Views/' . $template . '.php';
+        $file = self::resolve($template);
         if (!is_file($file)) {
             throw new RuntimeException('Vue introuvable : ' . $template);
         }
@@ -81,5 +81,22 @@ final class View
             throw $e;
         }
         return (string) ob_get_clean();
+    }
+
+    /**
+     * Fichier d'une vue. Avec un thème autre que « classic », une vue du site
+     * public (site/…, partials/site/…, layouts/site) est d'abord cherchée dans
+     * app/Views/themes/<thème>/ ; sinon la vue d'origine est utilisée.
+     */
+    private static function resolve(string $template): string
+    {
+        $theme = \theme();
+        if ($theme !== 'classic' && preg_match('#^(?:site|partials/site|layouts/site)(?:/|$)#', $template)) {
+            $themed = APP_PATH . '/Views/themes/' . $theme . '/' . $template . '.php';
+            if (is_file($themed)) {
+                return $themed;
+            }
+        }
+        return APP_PATH . '/Views/' . $template . '.php';
     }
 }

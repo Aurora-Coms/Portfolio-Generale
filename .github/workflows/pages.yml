@@ -104,6 +104,18 @@ jobs:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: bash scripts/build-static.sh _site "$BASE_PATH"
 
+      # Version 2 du site (thème « pro », sobre et pleine largeur), publiée à
+      # côté de la version 1 sous /v2/ pour pouvoir comparer les deux.
+      # Ses balises « canonical » pointent vers les pages de la version 1.
+      - name: Export statique de la version 2 (/v2/)
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          PF_THEME: pro
+          STATIC_PORT: '8766'
+        run: |
+          bash scripts/build-static.sh _site/v2 "$BASE_PATH/v2"
+          rm -f _site/v2/sitemap.xml _site/v2/robots.txt _site/v2/404.html _site/v2/.nojekyll
+
       - name: Aucune erreur PHP journalisée
         run: |
           journal=app/storage/logs/php-errors.log

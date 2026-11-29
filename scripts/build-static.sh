@@ -4,6 +4,8 @@
 # =============================================================================
 #  Usage : bash scripts/build-static.sh [dossier_sortie] [chemin_de_base]
 #          ex. bash scripts/build-static.sh _site /Portfolio-Generale
+#  Thème : PF_THEME=pro (version 2) ; sans PF_THEME, celui de app/config.php.
+#          ex. PF_THEME=pro STATIC_PORT=8766 bash scripts/build-static.sh _site/v2 /Portfolio-Generale/v2
 #
 #  Prérequis : app/config.php configuré avec 'static_site' => true, une base
 #  remplie (database.sql importé) et 'base_url' = adresse publique finale

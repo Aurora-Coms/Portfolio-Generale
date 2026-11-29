@@ -63,6 +63,20 @@ function static_site(): bool
     return Config::get('static_site') === true;
 }
 
+/**
+ * Thème du site public : « classic » (version d'origine, style éditeur de code)
+ * ou « pro » (version 2, sobre et pleine largeur). L'administration n'a qu'un thème.
+ *
+ * Réglage : 'theme' dans app/config.php. La variable d'environnement PF_THEME
+ * l'emporte : l'export statique s'en sert pour générer les deux versions.
+ */
+function theme(): string
+{
+    $env   = getenv('PF_THEME');
+    $value = is_string($env) && $env !== '' ? $env : (string) Config::get('theme', 'classic');
+    return in_array($value, ['classic', 'pro'], true) ? $value : 'classic';
+}
+
 /** Valeur d'un réglage du site. */
 function setting(string $key, string $default = ''): string
 {

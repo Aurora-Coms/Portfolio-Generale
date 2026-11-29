@@ -430,6 +430,26 @@ deployment › Source : GitHub Actions**, puis onglet **Actions** › « Publier
 Sécurité : GitHub Pages ne permet pas d'en-têtes HTTP personnalisés ; la politique de
 sécurité du contenu (CSP) est donc fournie par une balise `<meta>` dans chaque page.
 
+### Deux apparences : version 1 et version 2
+
+Le site public existe en deux apparences, avec exactement le même contenu :
+
+| Thème | Style | Adresse sur GitHub Pages |
+|---|---|---|
+| `classic` (version 1) | sombre, façon éditeur de code (`profil.lua`, `-- commentaires`) | https://aurora-coms.github.io/Portfolio-Generale/ |
+| `pro` (version 2) | clair et sobre, pleine largeur d'écran, pensé pour les recruteurs | https://aurora-coms.github.io/Portfolio-Generale/v2/ |
+
+Sur Hostinger, le choix se fait dans `app/config.php` : `'theme' => 'pro'` (ou
+`'classic'`). L'administration ne change pas. Les gabarits de la version 2 sont
+dans `app/Views/themes/pro/` (seules les vues qui diffèrent y sont), sa feuille de
+style dans `public_html/assets/css/pro.css`. Les pages `/v2/` indiquent la
+version 1 comme adresse de référence (`canonical`) : pas de contenu en double pour
+les moteurs de recherche.
+
+Pour faire de la version 2 la version principale de GitHub Pages : dans
+`.github/workflows/pages.yml`, exporter la racine avec `PF_THEME: pro` (et, si
+besoin, la version 1 sous `/v1/` avec `PF_THEME: classic`).
+
 ## 5. Mettre le lien sur LinkedIn
 
 1. **Coordonnées** : sur votre profil, **Modifier les coordonnées** > **Site web** >

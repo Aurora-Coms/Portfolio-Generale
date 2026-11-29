@@ -96,5 +96,20 @@ check('date_fr 1er', date_fr('2026-05-01') === '1er mai 2026');
 check('period_fr en cours', period_fr('2025-09-01', null, 'year') === '2025 → en cours');
 check('str_limit', str_limit('Un texte assez long pour être coupé', 15) === 'Un texte assez…');
 
+// --- Thèmes du site public ----------------------------------------------------
+putenv('PF_THEME');
+check('theme() par défaut', theme() === (in_array(App\Core\Config::get('theme'), ['classic', 'pro'], true) ? App\Core\Config::get('theme') : 'classic'));
+putenv('PF_THEME=pro');
+check('theme() via PF_THEME', theme() === 'pro');
+$resolve = new ReflectionMethod(App\Core\View::class, 'resolve');
+check('Thème pro : vue de page remplacée', str_ends_with($resolve->invoke(null, 'site/home'), '/Views/themes/pro/site/home.php'));
+check('Thème pro : partial remplacé', str_ends_with($resolve->invoke(null, 'partials/site/header'), '/Views/themes/pro/partials/site/header.php'));
+check('Thème pro : partial partagé conservé', str_ends_with($resolve->invoke(null, 'partials/site/gallery'), '/Views/partials/site/gallery.php'));
+check('Thème pro : administration jamais remplacée', str_ends_with($resolve->invoke(null, 'layouts/admin'), '/Views/layouts/admin.php'));
+putenv('PF_THEME=../../etc');
+check('theme() refuse une valeur inconnue', theme() === 'classic');
+check('Thème classic : vue d\'origine', str_ends_with($resolve->invoke(null, 'site/home'), '/Views/site/home.php'));
+putenv('PF_THEME');
+
 echo $failures === 0 ? "OK : {$count} tests réussis.\n" : "{$failures} échec(s) sur {$count}.\n";
 exit($failures === 0 ? 0 : 1);

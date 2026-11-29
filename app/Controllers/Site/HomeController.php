@@ -10,6 +10,7 @@ namespace App\Controllers\Site;
 
 use App\Core\Request;
 use App\Models\Project;
+use App\Models\SkillTheme;
 use App\Models\TimelineEntry;
 
 final class HomeController extends SiteController
@@ -41,7 +42,18 @@ final class HomeController extends SiteController
         $requested = Request::query('categorie');
         $active = in_array($requested, array_column($categories, 'slug'), true) ? $requested : null;
 
-        $this->render('site/home', [
+        // Thème « pro » : chiffres clés, domaines de compétences et bloc « En bref ».
+        $extra = [];
+        if (theme() === 'pro') {
+            $extra = [
+                'themes'       => SkillTheme::tree(),
+                'projectCount' => count(Project::published('game')) + count(Project::published('tech')),
+                'facts'        => $this->facts(),
+                'internship'   => $this->internshipWanted() ? $this->internshipSentence() : '',
+            ];
+        }
+
+        $this->render('site/home', $extra + [
             'featured'     => $featured,
             'categories'   => count($categories) > 1 ? $categories : [],
             'active'       => count($categories) > 1 ? $active : null,
