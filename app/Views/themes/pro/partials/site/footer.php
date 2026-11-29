@@ -19,20 +19,8 @@ foreach (array_slice(preg_split('/\s+/u', trim($siteName)) ?: [], 0, 2) as $word
     $initials .= mb_strtoupper(mb_substr($word, 0, 1));
 }
 
-// « Disponible pour un stage du 18 mai au 26 juin 2026 ».
-$availability = '';
-if (internship_active()) {
-    $from = date_fr(setting('internship_start'));
-    $to   = date_fr(setting('internship_end'));
-    if ($from !== '' && $to !== '') {
-        if (substr(setting('internship_start'), 0, 4) === substr(setting('internship_end'), 0, 4)) {
-            $from = preg_replace('/\s\d{4}$/', '', $from) ?? $from;
-        }
-        $availability = 'Disponible pour un stage du ' . $from . ' au ' . $to;
-    } elseif ($from !== '') {
-        $availability = 'Disponible pour un stage à partir du ' . $from;
-    }
-}
+// Les dates de stage ne sont pas répétées ici : elles sont dans le bandeau.
+$email = filter_var(setting('contact_email'), FILTER_VALIDATE_EMAIL) ? setting('contact_email') : '';
 
 $pages = [
     'Accueil'     => '/',
@@ -55,9 +43,6 @@ $pages = [
             </a>
 <?php if (setting('hero_title') !== ''): ?>
             <p class="footer__text"><?= e(setting('hero_title')) ?><?= $location !== '' ? ', ' . e($location) : '' ?>.</p>
-<?php endif; ?>
-<?php if ($availability !== ''): ?>
-            <p class="footer__status"><span class="announce__dot" aria-hidden="true"></span><?= e($availability) ?></p>
 <?php endif; ?>
         </div>
 
@@ -89,6 +74,9 @@ $pages = [
         <div class="footer__col">
             <p class="footer__title">Contact</p>
             <p class="footer__text">Une proposition de stage ou une question sur un projet ?</p>
+<?php if ($email !== ''): ?>
+            <p class="footer__text"><a class="footer__email" href="mailto:<?= e($email) ?>"><?= e($email) ?></a></p>
+<?php endif; ?>
             <a class="btn btn--light btn--sm" href="/contact"><?= icon('mail', 16) ?>Me contacter</a>
         </div>
     </div>

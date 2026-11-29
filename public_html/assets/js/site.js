@@ -611,6 +611,36 @@
         consoleEl.hidden = false;
         consoleEl.classList.toggle('is-floating', !!(floating && floating.matches));
         render(parse(map.getAttribute('data-default')));
+
+        // Petits écrans (console sous la carte) : chaque VLAN n'affiche que ses
+        // 3 premières machines ; le bouton « Voir les N autres » déplie la liste.
+        var moreButtons = map.querySelectorAll('[data-netmap-more]');
+        function setCollapsed(button, collapsed) {
+            var vlan = button.parentNode;
+            vlan.classList.toggle('is-collapsed', collapsed);
+            button.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            button.textContent = button.getAttribute(collapsed ? 'data-more' : 'data-less');
+        }
+        function applyLayout() {
+            var compact = !(floating && floating.matches);
+            Array.prototype.forEach.call(moreButtons, function (button) {
+                button.hidden = !compact;
+                setCollapsed(button, compact);
+            });
+        }
+        Array.prototype.forEach.call(moreButtons, function (button) {
+            button.addEventListener('click', function () {
+                setCollapsed(button, !button.parentNode.classList.contains('is-collapsed'));
+            });
+        });
+        applyLayout();
+        if (floating) {
+            if (floating.addEventListener) {
+                floating.addEventListener('change', applyLayout);
+            } else if (floating.addListener) {
+                floating.addListener(applyLayout);
+            }
+        }
     }
 
     function init() {

@@ -15,7 +15,7 @@ $text  = setting('banner_text');
 $start = setting('internship_start');
 $end   = setting('internship_end');
 
-// « du 18 mai au 26 juin 2026 » : l'année n'est écrite qu'une fois si identique.
+// « du 17 mai au 25 juin 2027 » : l'année n'est écrite qu'une fois si identique.
 $period = '';
 $from = date_fr($start);
 $to   = date_fr($end);
@@ -30,10 +30,14 @@ if ($from !== '' && $to !== '') {
 ?>
 <aside class="announce" aria-label="<?= e($title) ?>">
     <div class="wrap announce__inner">
-        <p class="announce__text">
+        <p class="announce__text<?= $period !== '' ? ' announce__text--short' : '' ?>">
             <span class="announce__dot" aria-hidden="true"></span>
-            <span><strong><?= e($title) ?></strong><?= $text !== '' ? ' ' . e($text) : '' ?><?= $period !== '' ? ', ' . e($period) : '' ?></span>
+            <span class="announce__long"><strong><?= e($title) ?></strong><?= $text !== '' ? ' ' . e($text) : '' ?><?= $period !== '' ? ', ' . e($period) : '' ?></span>
+<?php if ($period !== ''): ?>
+            <?php /* Téléphone : une seule ligne (« Stage du 17 mai au 25 juin 2027 »). */ ?>
+            <span class="announce__short"><strong>Stage</strong> <?= e($period) ?></span>
+<?php endif; ?>
         </p>
-        <a class="announce__link" href="/contact?sujet=stage">Proposer un stage<?= icon('arrow', 16) ?></a>
+        <a class="announce__link" href="/contact?sujet=stage"><span>Proposer<span class="announce__long"> un stage</span></span><?= icon('arrow', 16) ?></a>
     </div>
 </aside>

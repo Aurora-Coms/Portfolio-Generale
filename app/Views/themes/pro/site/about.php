@@ -6,7 +6,7 @@
  *   $aboutText   string  Markdown (setting about_text)
  *   $interests   list    centres d'intérêt
  *   $facts       list    bloc « En bref »
- *   $internship  string  « du 18 mai au 26 juin 2026 » ou ''
+ *   $internship  string  « du 17 mai au 25 juin 2027 » ou ''
  *   $cvAvailable bool
  */
 
@@ -17,10 +17,12 @@ $interests   = isset($interests) && is_array($interests) ? $interests : [];
 $facts       = isset($facts) && is_array($facts) ? $facts : [];
 $internship  = (string) ($internship ?? '');
 $cvAvailable = (bool) ($cvAvailable ?? false);
+$siteName    = setting('site_name', 'Alexandre Derbez');
+$photoFile   = defined('PUBLIC_PATH') ? PUBLIC_PATH . '/assets/img/profile.webp' : '';
+$photo       = $photoFile !== '' && is_file($photoFile) ? (getimagesize($photoFile) ?: null) : null;
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'À propos',
-    'title'      => setting('site_name', 'Alexandre Derbez'),
+    'title'      => $siteName,
     'lead'       => setting('hero_title'),
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => 'À propos']],
 ]) ?>
@@ -35,6 +37,9 @@ $cvAvailable = (bool) ($cvAvailable ?? false);
 <?php endif; ?>
         </div>
         <aside class="detail__aside" aria-label="En bref">
+<?php if ($photo !== null): ?>
+            <img class="about-photo" src="<?= e(asset('img/profile.webp')) ?>" alt="Photo de <?= e($siteName) ?>" width="<?= (int) $photo[0] ?>" height="<?= (int) $photo[1] ?>">
+<?php endif; ?>
 <?= partial('site/facts', ['items' => $facts]) ?>
 <?php if ($cvAvailable): ?>
             <a class="btn btn--secondary btn--block" href="/cv"><?= icon('download') ?>Télécharger mon CV (PDF)</a>
@@ -44,18 +49,14 @@ $cvAvailable = (bool) ($cvAvailable ?? false);
 </div>
 
 <?php if ($interests !== []): ?>
-<section class="band band--alt" aria-labelledby="titre-interets">
+<section class="band band--alt band--tight" aria-labelledby="titre-interets">
     <div class="wrap">
-<?= partial('site/section-head', [
-    'eyebrow' => 'En dehors des cours',
-    'title'   => 'Centres d\'intérêt',
-    'id'      => 'titre-interets',
-]) ?>
-        <div class="interest-grid">
+        <h2 class="interest-heading" id="titre-interets">En dehors des cours</h2>
+        <ul class="interest-list">
 <?php foreach ($interests as $interest): ?>
-<?= partial('site/interest-card', ['interest' => $interest, 'headingLevel' => 3]) ?>
+            <li><strong><?= e((string) $interest['label']) ?></strong><?php if (trim((string) ($interest['description'] ?? '')) !== ''): ?> : <?php $desc = rtrim(trim((string) $interest['description']), '.'); ?><?= e(mb_strtolower(mb_substr($desc, 0, 1)) . mb_substr($desc, 1)) ?><?php endif; ?></li>
 <?php endforeach; ?>
-        </div>
+        </ul>
     </div>
 </section>
 <?php endif; ?>
@@ -65,8 +66,8 @@ $cvAvailable = (bool) ($cvAvailable ?? false);
         <div>
             <h2 class="cta-band__title" id="titre-contact"><?= $internship !== '' ? 'Un stage à me proposer ?' : 'Envie d\'échanger ?' ?></h2>
             <p class="cta-band__text"><?= $internship !== ''
-                ? e('Je recherche un stage en développement informatique ou en réseaux ' . $internship . '. Écrivez-moi, je vous répondrai dès que possible.')
-                : e('Une question sur un projet ou sur mon parcours : écrivez-moi via le formulaire de contact.') ?></p>
+                ? e('Je cherche un stage en développement informatique ou en réseaux.')
+                : e('Une question sur un projet ou sur mon parcours : écrivez-moi.') ?></p>
         </div>
         <div class="cta-band__actions">
             <a class="btn btn--light btn--lg" href="<?= $internship !== '' ? '/contact?sujet=stage' : '/contact' ?>"><?= icon('mail') ?><?= $internship !== '' ? 'Proposer un stage' : 'Me contacter' ?></a>

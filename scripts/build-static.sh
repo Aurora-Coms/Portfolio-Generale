@@ -78,10 +78,6 @@ cp -r public_html/assets "$OUT/assets"
 mkdir -p "$OUT/uploads/projects"
 find public_html/uploads/projects -maxdepth 1 -type f -regextype posix-extended \
     -regex '.*/[a-f0-9]{32}(-thumb)?\.(webp|jpg)$' -exec cp {} "$OUT/uploads/projects/" \;
-if [ -f public_html/uploads/profile/photo.webp ]; then   # photo du bloc « En 30 secondes »
-    mkdir -p "$OUT/uploads/profile"
-    cp public_html/uploads/profile/photo.webp "$OUT/uploads/profile/"
-fi
 touch "$OUT/.nojekyll"   # pas de traitement Jekyll par GitHub Pages
 
 # 4. Liens préfixés par le chemin de base du site.

@@ -129,7 +129,7 @@ $badge  = '<span class="badge badge--' . status_badge($status) . '">' . e(status
     <div class="wrap cta-band__inner">
         <div>
             <h2 class="cta-band__title" id="titre-contact-projet">Une question sur ce projet ?</h2>
-            <p class="cta-band__text">Je serai ravi d'en parler plus en détail, ou d'échanger sur une proposition de stage.</p>
+            <p class="cta-band__text">Je peux vous en dire plus, ou échanger sur une proposition de stage.</p>
         </div>
         <div class="cta-band__actions">
             <a class="btn btn--light btn--lg" href="/contact"><?= icon('mail') ?>Me contacter</a>

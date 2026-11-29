@@ -15,7 +15,6 @@ $facts       = isset($facts) && is_array($facts) ? $facts : [];
 $cvAvailable = (bool) ($cvAvailable ?? false);
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'Parcours',
     'title'      => 'Formation et expériences',
     'lead'       => 'Mes études et mes stages, du plus récent au plus ancien.',
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => 'Parcours']],

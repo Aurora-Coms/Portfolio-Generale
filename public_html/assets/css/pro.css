@@ -379,6 +379,14 @@ a:hover { color: var(--primary-hover); }
     text-decoration: none;
 }
 .announce__link:hover { color: var(--on-navy-accent); }
+.announce__short { display: none; }
+@media (max-width: 640px) {
+    .announce__inner { flex-wrap: nowrap; gap: 12px; }
+    .announce__text--short .announce__long,
+    .announce__link .announce__long { display: none; }
+    .announce__short { display: inline; }
+    .announce__link { flex: none; }
+}
 
 .topbar {
     position: sticky;
@@ -1390,6 +1398,8 @@ body.has-dialog { overflow: hidden; }
 .contact-info__item--highlight .contact-info__icon { background: #FFFFFF; }
 .contact-info__label { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .contact-info__value { color: var(--ink); font-weight: 500; }
+.contact-info__item > div { min-width: 0; }
+.contact-info__value a { overflow-wrap: anywhere; } /* adresse e-mail longue sur petit écran */
 
 /* -----------------------------------------------------------------------------
    14. Mentions légales, page d'erreur, états vides, pagination
@@ -1607,3 +1617,31 @@ body.has-dialog { overflow: hidden; }
     --navy: #170A0C; --navy-2: #251013; --navy-3: #200E11; --navy-deep: #0E0507;
     --on-navy: #F8EDEE; --on-navy-soft: #CBB2B5; --on-navy-accent: #FF9AA5;
 }
+
+/* -----------------------------------------------------------------------------
+   18. Photo (À propos), centres d'intérêt en liste, boutons de contact
+   -------------------------------------------------------------------------- */
+.about-photo {
+    display: block;
+    width: 160px;
+    height: 160px;
+    margin: 0 0 20px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 4px var(--primary-soft);
+}
+.interest-heading { font-size: 1.25rem; letter-spacing: -.01em; }
+.interest-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+    padding-left: 1.2em;
+    color: var(--soft);
+    font-size: 16px;
+}
+.interest-list strong { color: var(--ink); font-weight: 600; }
+.interest-list li::marker { color: var(--primary); }
+.contact-email { font-weight: 600; overflow-wrap: anywhere; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.footer__email { color: #FFFFFF; font-weight: 600; overflow-wrap: anywhere; }
+.footer__email:hover { color: var(--on-navy-accent); }

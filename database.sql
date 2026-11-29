@@ -342,19 +342,17 @@ INSERT INTO settings (setting_key, setting_value) VALUES
 -- Liens et adresse de contact : à renseigner depuis l'administration.
 ('linkedin_url',     'https://www.linkedin.com/in/alexandre-derbez-9b32b4253/'),
 ('github_url',       'https://github.com/ADERBEZ'),
-('contact_email',    ''),
-('meta_description', 'Portfolio d''Alexandre Derbez, étudiant en BTS CIEL option IR à Avignon : réseaux, cybersécurité et jeux Roblox en Lua. Recherche de stage en 2026.'),
+('contact_email',    'derbez.alexandre84@gmail.com'),
+('meta_description', 'Portfolio d''Alexandre Derbez, étudiant en BTS CIEL option IR à Avignon : labs réseau et cybersécurité, stages en maintenance informatique et jeux Roblox scriptés en Lua.'),
 -- Date de mise à jour du CV : remplie automatiquement à l'envoi du PDF.
 ('cv_updated_at',    ''),
-('about_text',       'Je m''appelle Alexandre Derbez et je suis en **1re année de BTS CIEL option IR** (Cybersécurité, Informatique et réseaux, Électronique, option Informatique et Réseaux) au Campus St Jean-Baptiste de La Salle à Avignon, depuis 2025. J''y ai auparavant obtenu un **Bac Pro SN option RISC** (Systèmes Numériques, Réseaux Informatiques et Systèmes Communicants).
+('about_text',       'Je suis en 1re année de **BTS CIEL option Informatique et Réseaux** au Campus St Jean-Baptiste de La Salle, à Avignon, après un **Bac Pro Systèmes Numériques** (option RISC) obtenu en 2025.
 
-Pendant mon Bac Pro, j''ai effectué **6 stages en maintenance informatique** : à La Salle Avignon, à la Cité scolaire Frédéric Mistral d''Avignon et au laboratoire LNC du CNRS à Marseille. J''y ai appris à diagnostiquer et dépanner des postes, à préparer du matériel pour les utilisateurs et à travailler au sein d''une équipe technique, avec rigueur et sens du service.
+Pendant le Bac Pro, j''ai fait **6 stages en maintenance informatique** : au service informatique de La Salle, à la Cité scolaire Frédéric Mistral et au laboratoire LNC du CNRS, à Marseille. J''y ai surtout dépanné et déployé des postes, tiré et brassé des câbles réseau, et aidé les utilisateurs au quotidien.
 
-Ce qui me passionne le plus, ce sont **les réseaux et la cybersécurité** : comprendre comment les machines communiquent, comment on organise et protège un réseau, et comment on sécurise un système. Le BTS me permet d''approfondir ces sujets en cours et en travaux pratiques.
+À côté des cours, je crée des jeux sur **Roblox Studio**, en **Lua** : Cardverse, un jeu de cartes à collectionner, et Site Protégé-01, un jeu de roleplay développé en équipe. C''est là que j''ai appris à séparer le client du serveur, à sauvegarder des données et à vérifier tout ce qu''envoie le joueur.
 
-En parallèle, je développe des jeux sur **Roblox Studio**, entièrement scriptés en **Lua**, objets compris. C''est un excellent terrain d''apprentissage : logique client / serveur, sauvegarde des données, interfaces, et surtout le réflexe de toujours vérifier côté serveur ce qu''envoie le joueur. Pour décrocher de l''écran, je pratique le **VTT**.
-
-Je recherche actuellement un **stage en développement informatique ou en réseaux, du 18 mai au 26 juin 2026**. N''hésitez pas à me contacter : je serai ravi d''échanger sur vos projets.'),
+Je cherche un **stage en développement informatique ou en réseaux** pour mettre ces bases en pratique dans une équipe technique.'),
 ('legal_publisher',  'Alexandre Derbez'),
 ('legal_host',       'Hostinger International Ltd.
 61 Lordou Vironos Street, 6023 Larnaca, Chypre
@@ -508,7 +506,7 @@ Les points clés que je retiens :
 - **La téléportation avec les `CFrame`** : maîtriser la position et l''orientation à l''arrivée, sans que le personnage reste coincé.
 
 Ce sont des réflexes qui me servent directement en BTS CIEL : valider les entrées, limiter les abus et prévoir les erreurs avant qu''elles n''arrivent.',
-NULL, NULL, NULL, 'in_progress', NULL, 1, 1, 2);
+NULL, NULL, NULL, 'in_progress', NULL, 1, 0, 2);
 
 -- 3. Cardverse (publié, mis en avant, terminé)
 INSERT INTO projects (id, section, title, slug, summary, context, work_done, learnings,
@@ -606,7 +604,7 @@ L''intelligence artificielle me servira d''**assistant** : pour expliquer les no
 Ce projet n''a pas encore commencé : cette page sera complétée au fil de sa réalisation.',
 NULL,
 NULL,
-NULL, NULL, NULL, 'planned', NULL, 1, 1, 1);
+NULL, NULL, NULL, 'planned', NULL, 1, 0, 1);
 
 -- -----------------------------------------------------------------------------
 --  Labs : travaux pratiques du BTS CIEL (section tech, catégorie « TP & CTF »)
@@ -668,7 +666,7 @@ NULL, NULL, NULL, 'done', '2026-10-01', 1, 0, 2),
 - Capturer avec tcpdump, reconstituer un flux avec Wireshark.
 - J''ai constaté qu''un identifiant envoyé en HTTP se lit dans une capture : d''où l''intérêt du chiffrement.',
 'TP de BTS CIEL', 'Plusieurs séances', 'Échange HTTP reconstitué et mot de passe en clair repéré dans une capture', NULL,
-NULL, NULL, NULL, 'done', '2026-11-01', 1, 0, 3),
+NULL, NULL, NULL, 'done', '2026-11-01', 1, 1, 3),
 (8, 'tech', 'Forger et envoyer des paquets ICMP et DNS avec Scapy', 'forger-paquets-scapy',
 'Construction couche par couche de paquets ICMP et DNS en Python avec Scapy, envoi, lecture des réponses et capture de trafic avec sniff().',
 'Étape 6 du TP Réseau n°1. J''ai utilisé la bibliothèque Python **Scapy** (`python -m scapy`) sur un poste Windows pour construire des paquets champ par champ, les envoyer sur le réseau de la salle et analyser les réponses.',
@@ -816,7 +814,7 @@ Objectifs du jeu :
 Ces notions (droits par rôle, contrôle côté serveur, travail à plusieurs sur un projet partagé) me servent directement en BTS CIEL, côté réseaux comme côté développement.',
 'Développeur (builds et scripts) · Studio Opex', 'Depuis février 2026',
 'Équipes et spawn terminés ; interface staff et portes en cours', NULL,
-NULL, NULL, NULL, 'in_progress', '2026-02-01', 1, 0, 4);
+NULL, NULL, NULL, 'in_progress', '2026-02-01', 1, 1, 4);
 
 -- Étude de cas de Cardverse (colonnes ajoutées après sa première rédaction).
 UPDATE projects SET role = 'Projet personnel', outcome = 'Jeu terminé : collection, missions, saisons et boutique'
@@ -880,8 +878,6 @@ INSERT INTO project_images (project_id, filename, thumb_filename, alt_text, widt
  'Portail temporel du TVA : cadre lumineux blanc, jaune et orange entouré d''un halo, posé sur la carte.', 248, 299, 0),
 (3, 'fa9d4f64002dc1e2f898ac9c2cd0ac5d.webp', 'fa9d4f64002dc1e2f898ac9c2cd0ac5d-thumb.webp',
  'Illustration de Cardverse : trois cartes de factions différentes en éventail, le classement de la saison et une barre d''expérience.', 1600, 900, 0),
-(5, '32b90a767cb12ed8aca6ff7e05d167bd.webp', '32b90a767cb12ed8aca6ff7e05d167bd-thumb.webp',
- 'Illustration : démarrage d''un système d''exploitation dans un terminal, architecture en couches jusqu''au noyau et bulle « assistant IA ».', 1600, 900, 0),
 (6, '038b79a7d94c8533d8eaa4c46f242d10.webp', '038b79a7d94c8533d8eaa4c46f242d10-thumb.webp',
  'Schéma du lab : poste Linux en 100 Mb/s full duplex, ports ouverts trouvés par nmap et ss, test des ports 80 et 443 d''un serveur web avec netcat.', 1600, 900, 0),
 (7, '59e5f0d69c59faecfe2e8a6a0c45afd5.webp', '59e5f0d69c59faecfe2e8a6a0c45afd5-thumb.webp',
@@ -1102,7 +1098,6 @@ INSERT INTO skills (id, category_id, name, level, level_label, description, posi
 --  Centres d'intérêt (page À propos)
 -- -----------------------------------------------------------------------------
 INSERT INTO interests (id, label, description, icon, position) VALUES
-(1, 'VTT',                              'Sorties en pleine nature : endurance, persévérance et goût de l''effort.', 'bike', 1),
-(2, 'Développement de jeux sur Roblox', 'Créer des jeux complets en Lua, des mécaniques jusqu''à l''interface.', 'gamepad', 2),
-(3, 'Réseaux et cybersécurité',         'Comprendre comment les machines communiquent et comment les protéger.', 'shield', 3),
-(4, 'Systèmes d''exploitation',         'Découvrir le fonctionnement d''un ordinateur au plus bas niveau, jusqu''à créer mon propre OS.', 'terminal', 4);
+(1, 'VTT',                              'Longues sorties sur terrains techniques à fort dénivelé.', 'bike', 1),
+(2, 'Création de jeux vidéo',           'Game design et univers de science-fiction.', 'gamepad', 2),
+(3, 'Communautés en ligne',             'Gestion et animation de serveurs Discord.', 'network', 3);

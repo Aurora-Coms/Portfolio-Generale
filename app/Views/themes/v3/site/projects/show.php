@@ -57,6 +57,9 @@ if ($externalUrl !== '') {
 if ($repoUrl !== '') {
     $proofs[] = '<a href="' . e($repoUrl) . '" rel="noopener noreferrer">' . icon('github', 16) . 'Code source</a>';
 }
+// Le bloc n'est affiché que s'il apporte quelque chose de plus que la galerie
+// juste en dessous (rôle, durée, résultat, vidéo, lien ou code source).
+$showCase = $facts !== [] || $proofs !== [];
 if ($images !== []) {
     $proofs[] = '<a href="#galerie">' . icon('image', 16) . count($images) . ' visuel' . (count($images) > 1 ? 's' : '') . '</a>';
 }
@@ -80,7 +83,7 @@ if ($images !== []) {
             </div>
             <h1 class="page-hero__title" id="titre-projet"><?= e($title) ?></h1>
             <p class="page-hero__lead"><?= e((string) $project['summary']) ?></p>
-<?php if ($facts !== [] || $proofs !== []): ?>
+<?php if ($showCase): ?>
             <dl class="case-facts">
 <?php foreach ($facts as $fact): ?>
                 <div class="case-facts__item"><dt><?= e($fact['label']) ?></dt><dd><?= e($fact['value']) ?></dd></div>
@@ -172,7 +175,7 @@ if ($images !== []) {
     <div class="wrap cta-band__inner">
         <div>
             <h2 class="cta-band__title" id="titre-contact-projet">Une question sur ce projet ?</h2>
-            <p class="cta-band__text">Je serai ravi d'en parler plus en détail, ou d'échanger sur une proposition de stage.</p>
+            <p class="cta-band__text">Je peux vous en dire plus, ou échanger sur une proposition de stage.</p>
         </div>
         <div class="cta-band__actions">
             <a class="btn btn--light btn--lg" href="/contact"><?= icon('mail') ?>Me contacter</a>

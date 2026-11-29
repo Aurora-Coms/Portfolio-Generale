@@ -17,19 +17,18 @@ renseigner obligatoirement.
 |---|---|---|
 | `linkedin_url` | renseigné | https://www.linkedin.com/in/alexandre-derbez-9b32b4253/ (fourni par Alexandre) |
 | `github_url` | renseigné | https://github.com/ADERBEZ (fourni par Alexandre) |
-| `contact_email` | vide | **[vide]** adresse qui reçoit les messages du formulaire de contact |
+| `contact_email` | derbez.alexandre84@gmail.com | **[fourni]** Affichée sur la page Contact et dans le pied de page ; reçoit aussi les messages du formulaire (version PHP). Autre adresse donnée : derbez.alexandre84@outlook.com (non affichée) |
 | `hero_tagline` | « En 1re année au Campus St Jean-Baptiste de La Salle à Avignon… » | Accroche rédigée par Claude : la relire |
-| `meta_description` | « Portfolio d'Alexandre Derbez, étudiant en BTS CIEL option IR à Avignon : réseaux, cybersécurité et jeux Roblox en Lua. Recherche de stage en 2026. » (146 caractères) | Texte affiché par Google sous le titre du site |
-| `about_text` | 5 paragraphes à la 1re personne | Voir détail ci-dessous |
+| `meta_description` | « Portfolio d'Alexandre Derbez, étudiant en BTS CIEL option IR à Avignon : labs réseau et cybersécurité, stages en maintenance informatique et jeux Roblox scriptés en Lua. » | Texte affiché par Google sous le titre du site, sans date pour ne pas se périmer |
+| `about_text` | 4 paragraphes à la 1re personne (réécrits le 29/11/2026) | Voir détail ci-dessous |
 | `legal_host` | Hostinger International Ltd., 61 Lordou Vironos Street, 6023 Larnaca, Chypre | Vérifier l'adresse sur les mentions légales actuelles de Hostinger |
 | `cv_updated_at` | vide | Rempli automatiquement à l'envoi du CV en PDF |
 
 ### Texte « À propos » (`about_text`)
-- **[supposé]** « J'y ai appris à diagnostiquer et dépanner des postes, à préparer du matériel pour les utilisateurs et à travailler au sein d'une équipe technique » : missions types, pas les missions réelles.
-- **[supposé]** Le texte développe le sigle RISC (« Réseaux Informatiques et Systèmes Communicants ») et le sigle CIEL : vérifier qu'ils sont exacts.
-- **[supposé]** « Le BTS me permet d'approfondir ces sujets en cours et en travaux pratiques ».
-- **[supposé]** Ce que le développement Roblox apprend (logique client / serveur, sauvegarde des données, interfaces, vérification côté serveur) : à confirmer selon ce que tu as réellement codé.
-- **[supposé]** La phrase de conclusion (« N'hésitez pas à me contacter… »).
+- **[rédigé]** Proposé par Claude le 29/11/2026 à la demande d'Alexandre, d'après le CV de novembre 2026 : formation, 6 stages (dépannage, déploiement, câblage, aide aux utilisateurs), jeux Roblox (Cardverse, Site Protégé-01), stage recherché. Sans date, pour ne pas se périmer (les dates sont dans le bandeau et le bloc « En bref »). À relire et à reformuler avec ses mots si besoin.
+
+### Image de partage (`public_html/assets/img/og-default.png`)
+- **[rédigé]** Refaite le 29/11/2026 en Lagon, avec la photo du CV, sans date de stage (l'ancienne annonçait encore 2026).
 
 ---
 
@@ -72,7 +71,7 @@ la confronter à ton code réel et supprimer ce qui ne correspond pas.
 - **[supposé]** Utilisation par plusieurs joueurs en même temps.
 - **[supposé]** Toute la partie « Ce que j'ai appris », dont « Si je devais recommencer, je commenterais davantage mon code… ».
 
-### Portail du TVA (publié, mis en avant)
+### Portail du TVA (publié, plus mis en avant depuis le 29/11/2026)
 - **[supposé]** Ouverture en trois étapes (point lumineux, agrandissement, stabilisation) avec `TweenService`, `ParticleEmitter`, `PointLight` et sons.
 - **[supposé]** Ouverture déclenchée depuis « un objet ou une commande prévus pour cela » : préciser lequel.
 - **[supposé]** Vérifications serveur : droit d'ouvrir, proximité, délai minimum entre deux ouvertures, un seul portail ouvert à la fois.
@@ -113,7 +112,7 @@ Rédigé d'après les notes d'Alexandre (tableaux de tâches et messages de l'é
 
 ## 4. Projets techniques
 
-### Réalisation d'un système d'exploitation aidé de l'IA (PUBLIÉ, mis en avant, statut « Projet futur »)
+### Réalisation d'un système d'exploitation aidé de l'IA (PUBLIÉ, statut « Projet futur », plus mis en avant ni illustré depuis le 29/11/2026)
 - **[fourni]** Titre et nature du projet donnés par Alexandre : projet futur, réalisé avec l'aide de l'IA.
 - **[rédigé]** Résumé et contexte rédigés à partir de cette phrase (motivation, rôle de l'IA comme assistant) : à relire. Les sections « Ce que j'ai fait » et « Ce que j'ai appris » sont vides (masquées) tant que le projet n'a pas commencé.
 - **[supposé]** Rangé dans la catégorie Systèmes, tag « OS ».
@@ -130,7 +129,9 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 
 ### Images des projets
 - **[fourni]** TARDIS : 3 captures (intérieur en couverture, extérieur, portes ouvertes). Portail du TVA : 1 capture. Textes alternatifs rédigés d'après les images : à relire.
-- **[rédigé]** Cardverse et « Réalisation d'un système d'exploitation aidé de l'IA » : **illustrations** dessinées pour le site (ce ne sont pas des captures du jeu ni de l'OS). Les valeurs affichées (coûts, points, classement, niveau 12) sont décoratives. À remplacer par de vraies captures quand elles existent (Administration > Projets > Images).
+- **[rédigé]** Cardverse : **illustration** dessinée pour le site (ce n'est pas une capture du jeu ; les valeurs affichées sont décoratives). À remplacer par de vraies captures (Administration > Projets > Images).
+- **[retiré]** Illustration de l'OS retirée le 29/11/2026 : le projet n'a pas commencé.
+- **[choisi]** Projets mis en avant sur l'accueil (29/11/2026) : TARDIS, Capture de trames tcpdump et Wireshark, Cardverse, Site Protégé-01.
 
 ---
 
@@ -140,7 +141,8 @@ Rédigés le 29/11/2026 d'après les fiches de TP remplies par Alexandre (Google
 
 ### Version 3 : bloc « En 30 secondes » de l'accueil
 - **[fourni]** Mobilité « Avignon et alentours, en train » (réglage `mobility`, Administration > À propos), d'après la maquette validée le 29/11/2026.
-- **[à fournir]** Photo : déposer `public_html/uploads/profile/photo.webp` (carrée, au moins 240 px). Sans photo, les initiales s'affichent.
+- **[fourni]** Photo tirée du CV de novembre 2026 : `public_html/assets/img/profile.webp` (480 px, bloc « En bref » de l'accueil, page À propos, image de partage).
+- **[à fournir]** CV en PDF : celui de novembre 2026 affiche encore « XX/20XX à XX/20XX » dans les 3 cadres de stage. Il sera publié dès réception d'une version avec les dates.
 - **[fourni]** Recherche de stage du **17 mai au 25 juin 2027** (CV de novembre 2026, réglages `internship_start` et `internship_end`). Le bandeau, le bloc « En 30 secondes » et les appels à l'action s'affichent jusqu'au 25 juin 2027 puis se masquent tout seuls.
 
 ## 5. Parcours (Administration > Parcours)
@@ -198,8 +200,8 @@ Thèmes de compétences, Sous-catégories de compétences, Compétences).
 
 ## 7. Centres d'intérêt (Administration > Centres d'intérêt)
 
-- **[supposé]** Toutes les descriptions courtes (ex. VTT : « Sorties en pleine nature : endurance, persévérance et goût de l'effort. »).
-- **[supposé]** 4e centre d'intérêt « Systèmes d'exploitation » (icône terminal), déduit des deux projets d'OS. Le supprimer si ce n'est pas un vrai centre d'intérêt.
+- **[fourni]** Repris du CV de novembre 2026 : VTT, création de jeux vidéo, communautés en ligne (serveurs Discord). Affichés en simple liste sur la page À propos (versions 2 et 3).
+- **[à confirmer]** Langues : le site cite Français, Anglais et Espagnol ; le CV ne cite que Français et Anglais.
 
 ---
 

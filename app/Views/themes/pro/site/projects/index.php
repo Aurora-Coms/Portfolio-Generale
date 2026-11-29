@@ -36,7 +36,6 @@ ob_start();
 $switch = (string) ob_get_clean();
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'Projets',
     'title'      => (string) $config['title'],
     'lead'       => (string) $config['lead'],
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => (string) $config['title']]],

@@ -417,3 +417,43 @@
     .netmap__host:hover { transform: none; }
 }
 .netmap__host > .netmap__led { grid-row: auto; margin-top: 6px; }
+
+/* -----------------------------------------------------------------------------
+   Carte réseau repliable (petits écrans) : site.js ajoute .is-collapsed aux
+   VLAN qui ont plus de 3 machines ; le bouton « Voir les N autres » les déplie.
+   Sans JavaScript, toutes les machines restent visibles.
+   -------------------------------------------------------------------------- */
+.netmap__vlan.is-collapsed .netmap__host--extra { display: none; }
+.netmap__more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin: 12px 0 0 44px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--primary-ink);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.netmap__more:hover { border-color: var(--primary); color: var(--primary); }
+.netmap__more[hidden] { display: none; }
+
+/* -----------------------------------------------------------------------------
+   Compétences : le niveau s'affiche en toutes lettres, sans barre ni échelle
+   (le niveau chiffré reste lu par les lecteurs d'écran, voir skill-meter.php).
+   -------------------------------------------------------------------------- */
+.skill .meter,
+.scale { display: none; }
+.skill__level {
+    flex: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+}

@@ -11,7 +11,10 @@
  *   $linkedin   string  URL LinkedIn validée ou ''
  *   $github     string  URL GitHub validée ou ''
  *   $location   string  ville (réglage location)
- *   $internship string  « du 18 mai au 26 juin 2026 » si un stage est recherché, sinon ''
+ *   $internship string  « du 17 mai au 25 juin 2027 » si un stage est recherché, sinon ''
+ *
+ * L'adresse e-mail affichée est le réglage contact_email (celle qui reçoit
+ * aussi les messages du formulaire).
  */
 
 declare(strict_types=1);
@@ -31,15 +34,15 @@ $maxSubject = (int) ($limits['subject'] ?? 150);
 $minMessage = (int) ($limits['messageMin'] ?? 10);
 $maxMessage = (int) ($limits['messageMax'] ?? 5000);
 
+$email     = filter_var(setting('contact_email'), FILTER_VALIDATE_EMAIL) ? setting('contact_email') : '';
+$mailto    = $email !== '' ? 'mailto:' . $email . ($internship !== '' ? '?subject=' . rawurlencode('Proposition de stage') : '') : '';
+
 $formError   = (string) ($errors['_form'] ?? '');
 $fieldErrors = array_diff_key($errors, ['_form' => true]);
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'Contact',
-    'title'      => 'Travaillons ensemble',
-    'lead'       => static_site()
-        ? 'Une proposition de stage, une question sur un projet ou sur mon parcours : contactez-moi via les liens ci-dessous.'
-        : 'Une proposition de stage, une question sur un projet ou sur mon parcours : écrivez-moi avec ce formulaire.',
+    'title'      => 'Contact',
+    'lead'       => 'Une proposition de stage, une question sur un projet ou sur mon parcours : écrivez-moi.',
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => 'Contact']],
 ]) ?>
 
@@ -48,14 +51,18 @@ $fieldErrors = array_diff_key($errors, ['_form' => true]);
         <div class="detail__main">
 <?php if (static_site()): ?>
         <section class="card card--pad form-card" aria-labelledby="titre-formulaire">
-            <h2 class="form-card__title" id="titre-formulaire">Me contacter</h2>
-            <p>Le formulaire de contact sera disponible sur la version hébergée du site. En attendant, le plus simple est de m'écrire sur LinkedIn.</p>
+            <h2 class="form-card__title" id="titre-formulaire">M'écrire</h2>
+<?php if ($email !== ''): ?>
+            <p>Par e-mail : <a class="contact-email" href="<?= e($mailto) ?>"><?= e($email) ?></a></p>
+<?php endif; ?>
+            <div class="contact-actions">
+<?php if ($email !== ''): ?>
+                <a class="btn btn--primary" href="<?= e($mailto) ?>"><?= icon('mail') ?>Envoyer un e-mail</a>
+<?php endif; ?>
 <?php if ($linkedin !== ''): ?>
-            <p><a class="btn btn--primary" href="<?= e($linkedin) ?>" rel="noopener noreferrer"><?= icon('linkedin') ?>M'écrire sur LinkedIn</a></p>
+                <a class="btn <?= $email !== '' ? 'btn--secondary' : 'btn--primary' ?>" href="<?= e($linkedin) ?>" rel="noopener noreferrer"><?= icon('linkedin') ?>M'écrire sur LinkedIn</a>
 <?php endif; ?>
-<?php if ($github !== ''): ?>
-            <p><a class="btn btn--secondary" href="<?= e($github) ?>" rel="noopener noreferrer"><?= icon('github') ?>Voir mon GitHub</a></p>
-<?php endif; ?>
+            </div>
         </section>
 <?php else: ?>
         <form class="form card card--pad form-card" method="post" action="/contact" novalidate data-focus-error aria-labelledby="titre-formulaire">
@@ -139,6 +146,12 @@ $fieldErrors = array_diff_key($errors, ['_form' => true]);
                         <div><p class="contact-info__label">Disponibilité</p><p class="contact-info__value">Stage recherché <?= e($internship) ?>, en développement informatique ou en réseaux.</p></div>
                     </li>
 <?php endif; ?>
+<?php if ($email !== ''): ?>
+                    <li class="contact-info__item">
+                        <span class="contact-info__icon"><?= icon('mail', 18) ?></span>
+                        <div><p class="contact-info__label">E-mail</p><p class="contact-info__value"><a href="<?= e($mailto) ?>"><?= e($email) ?></a></p></div>
+                    </li>
+<?php endif; ?>
 <?php if ($linkedin !== ''): ?>
                     <li class="contact-info__item">
                         <span class="contact-info__icon"><?= icon('linkedin', 18) ?></span>
@@ -157,10 +170,6 @@ $fieldErrors = array_diff_key($errors, ['_form' => true]);
                         <div><p class="contact-info__label">Localisation</p><p class="contact-info__value"><?= e($location) ?></p></div>
                     </li>
 <?php endif; ?>
-                    <li class="contact-info__item">
-                        <span class="contact-info__icon"><?= icon('mail', 18) ?></span>
-                        <div><p class="contact-info__label">Réponse</p><p class="contact-info__value">Je lis chaque message et réponds en général sous quelques jours.</p></div>
-                    </li>
                 </ul>
             </div>
         </aside>

@@ -27,7 +27,6 @@ $toc = [
 ];
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'Informations',
     'title'      => 'Mentions légales',
     'lead'       => 'Informations légales, protection de vos données et cookies.',
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => 'Mentions légales']],

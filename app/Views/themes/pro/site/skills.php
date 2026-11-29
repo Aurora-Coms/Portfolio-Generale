@@ -27,9 +27,8 @@ foreach ($themes as &$theme) {
 unset($theme);
 ?>
 <?= partial('site/page-header', [
-    'eyebrow'    => 'Compétences',
-    'title'      => 'Ce que je sais faire',
-    'lead'       => 'Mes compétences rangées par grands thèmes. Les niveaux de 1 à 5 sont auto-évalués et mis à jour au fil de la formation.',
+    'title'      => 'Compétences',
+    'lead'       => 'Mes compétences par thème, avec mon niveau actuel, mis à jour au fil de la formation.',
     'breadcrumb' => [['label' => 'Accueil', 'href' => '/'], ['label' => 'Compétences']],
 ]) ?>
 
